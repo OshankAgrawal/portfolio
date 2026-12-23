@@ -1,6 +1,7 @@
 Data-Source/
 .env
 .venv/
+docs/
 dist/
 .local/
 __pycache__/
@@ -8,3 +9,5 @@ __pycache__/
 *.log
 .*_cache/
 *.egg-info/
+docs/
+*.pyc
