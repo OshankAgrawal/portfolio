@@ -117,6 +117,10 @@ if (form) {
   }
   form.onsubmit = async event => {
     event.preventDefault()
+    if (document.body.dataset.staticSite === 'true') {
+      status.textContent = 'This static GitHub Pages preview cannot store form submissions. Please reach out via LinkedIn or GitHub.'
+      return
+    }
     const data = Object.fromEntries(new FormData(form))
     if (!data.subject.trim()) delete data.subject
     form.querySelectorAll('label span').forEach(el => (el.textContent = ''))

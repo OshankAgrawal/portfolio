@@ -1,6 +1,7 @@
 Data-Source/
 .env
 .venv/
+dist/
 .local/
 __pycache__/
 *.db
