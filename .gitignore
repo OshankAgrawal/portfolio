@@ -1,0 +1,9 @@
+Data-Source/
+.env
+.venv/
+.local/
+__pycache__/
+*.db
+*.log
+.*_cache/
+*.egg-info/
