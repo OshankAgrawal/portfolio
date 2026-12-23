@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% macro tags(p) %}<div class="tags">{% for t in p.stack %}<span>{{t}}</span>{% endfor %}</div>{% endmacro %}
+{% macro rows(items) %}{% for row in items %}<article class="panel"><h2>{{row[0]}}</h2>{% for line in row[1:] %}<p>{{line}}</p>{% endfor %}</article>{% endfor %}{% endmacro %}
+{% block main %}
+{% if not key %}
+<section class="hero">
+<div class="field" aria-hidden="true"><canvas></canvas></div>
+<div class="intro"><div class="label">Hello, I’m</div>
+<h1>Oshank Agrawal<span>.</span></h1>
+<h2>AI / ML Engineer</h2>
+<p>I build AI applications with computer vision, generative AI, and Python backends.</p>
+<div class="actions"><a class="btn" href="/projects">View projects {{icon('arrow')}}</a><a class="btn outline" href="/contact">{{icon('mail')}} Get in touch</a></div>
+{{socials()}}</div>
+<button class="motion" aria-label="Pause animation" hidden>Ⅱ</button>
+</section>
+<div class="heading"><h2>Featured projects</h2><a class="accent" href="/projects">View all projects {{icon('arrow')}}</a></div>
+{% elif project %}
+<section class="narrow">
+<a class="accent" href="/projects">← All projects</a>
+{% if project.review %}<p class="review">Local draft · Disclosure review pending</p>{% endif %}
+<div class="label">{{project.category}} · {{project.status}}</div><h1>{{title}}</h1><p class="lead">{{description}}</p>{{tags(project)}}
+<h2>The problem</h2><p>{{project.problem}}</p><h2>My contribution</h2><p>{{project.work}}</p>
+<h2>How it works</h2><ol class="flow">{% for step in project.flow %}<li>{{step}}</li>{% endfor %}</ol>
+<h2>Results and limitations</h2><p>{{project.result}}</p><h2>Next steps</h2><p>{{project.next_step}}</p>
+{% if project.repo %}<a class="btn" href="{{project.repo}}">{{icon('github')}} View on GitHub {{icon('out')}}</a>{% endif %}</section>
+{% else %}
+<section class="narrow {% if key=='projects' %}wide{% endif %}">
+<div class="label">{{'404' if key=='404' else 'Oshank Agrawal'}}</div>
+<h1>{{title}}<span>.</span></h1><p class="lead">{{description}}</p>
+{% if section %}{{rows(section[2])}}
+{% if key=='about' %}<div class="actions"><a class="btn" href="/experience">Experience {{icon('arrow')}}</a><a class="btn outline" href="/education">Education</a></div>{% endif %}
+{% elif key=='contact' %}{% include 'form.html' %}
+{% elif key=='resume' %}<a class="btn" href="/contact?subject=Resume%20request">Request PDF {{icon('mail')}}</a>
+{% for item in ['experience','education','skills'] %}<h2><a class="accent" href="/{{item}}">{{profile.titles[item]}} {{icon('arrow')}}</a></h2>{{rows(profile.sections[item][2][:2])}}{% endfor %}
+{% elif key=='404' %}<a class="btn" href="/">Back home {{icon('arrow')}}</a>{% endif %}</section>
+{% endif %}
+{% if not project and key in ['','projects'] %}
+<div class="grid">{% for p in (projects if key else projects[:3]) %}
+<a class="card" href="/projects/{{p.slug}}">
+<div class="art art{{loop.index}}"><img src="/static/{{p.slug}}.svg" alt="" width="420" height="190"><span>{{p.category}}</span></div>
+<div class="copy"><h{{2 if key else 3}} class="cardtitle">{{p.title}} {{icon('out')}}</h{{2 if key else 3}}><small>{{'Local draft' if p.review else p.status}}</small><p>{{p.summary}}</p>{{tags(p)}}</div></a>
+{% endfor %}</div>
+{% if not key %}<div class="heading"><h2>Technical skills</h2><a class="accent" href="/skills">All skills {{icon('arrow')}}</a></div>
+<div class="tags large">{% for skill in ['Python','FastAPI','PyTorch','TensorFlow','LangChain','MongoDB','SQL','n8n'] %}<span>{{skill}}</span>{% endfor %}</div>{% endif %}
+{% endif %}{% endblock %}
+
