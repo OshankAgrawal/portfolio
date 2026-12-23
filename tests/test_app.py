@@ -1,11 +1,13 @@
 import re
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 from sqlalchemy.pool import StaticPool
 
-from app import content, repositories
+from app import content, notifications, repositories
+from app.core import Settings
 from app.main import app
 from app.models import Base, ContactMessage
 from app.routers import api
@@ -99,3 +101,49 @@ def test_storage_failure(database):
         result.status_code == 500 and result.json()["error"]["code"] == "INTERNAL_ERROR"
     )
     assert "sqlite" not in result.text and data["email"] not in result.text
+
+
+def test_security_headers_and_resume_gate():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert "default-src 'self'" in response.headers["content-security-policy"]
+    assert client.get("/resume/download").status_code == 404
+
+
+def test_retention_dry_run_and_apply(database):
+    assert client.post(endpoint, json=data).status_code == 201
+    future = datetime.now(UTC) + timedelta(days=1)
+    assert repositories.expired_messages(future, apply=False) == 1
+    with database.connect() as conn:
+        assert conn.execute(select(ContactMessage)).first() is not None
+    assert repositories.expired_messages(future, apply=True) == 1
+    with database.connect() as conn:
+        assert conn.execute(select(ContactMessage)).first() is None
+
+
+def test_notification_noop_when_disabled():
+    cfg = Settings(database_url="sqlite://", smtp_enabled=False)
+    notifications.notify(cfg)
+
+
+def test_notification_logs_error_safely(monkeypatch, caplog):
+    def boom(*args, **kwargs):
+        raise OSError("smtp down")
+
+    monkeypatch.setattr(notifications.smtplib, "SMTP_SSL", boom)
+    cfg = Settings(
+        database_url="sqlite://",
+        smtp_enabled=True,
+        smtp_host="smtp.example.com",
+        smtp_port=465,
+        smtp_user="user",
+        smtp_password="secret-password",
+        smtp_from="noreply@example.com",
+        notify_to="owner@example.com",
+    )
+    with caplog.at_level("WARNING", logger="portfolio"):
+        notifications.notify(cfg)
+    assert "notification_failed" in caplog.text
+    assert "secret-password" not in caplog.text
+

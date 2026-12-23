@@ -7,6 +7,8 @@
 {% elif name=='menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
 {% elif name=='down' %}<path d="m6 9 6 6 6-6"/>
 {% elif name=='out' %}<path d="M5 19 19 5M5 5h14v14"/>
+{% elif name=='pin' %}<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>
+{% elif name=='spark' %}<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>
 {% else %}<path d="M3 12h18m-7-7 7 7-7 7"/>{% endif %}</svg>
 {%- endmacro %}
 {% macro link(path,label) %}<a href="/{{path}}" {% if key==path %}aria-current="page"{% endif %}>{{label}}</a>{% endmacro %}
@@ -20,16 +22,17 @@
 <script defer src="/static/site.js"></script>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a class="brand" href="/"><img width="38" height="40" src="/static/mark.svg" alt="">Oshank<span>.</span></a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="/"><img width="32" height="35" src="/static/mark.svg" alt="">Oshank<span>.</span></a>
 <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{icon('menu')}}</button>
-<nav id="nav" aria-label="Main">
+<nav id="nav" class="nav-pill" aria-label="Main">
 {{link('','Home')}}{{link('about','About')}}{{link('experience','Experience')}}{{link('projects','Projects')}}{{link('skills','Skills')}}
-<details><summary>More {{icon('down')}}</summary><div>{{link('education','Education')}}{{link('certifications','Certifications')}}{{link('learning','Learning')}}</div></details>
+<details><summary>More {{icon('down')}}</summary><div class="dropdown-menu">{{link('education','Education')}}{{link('certifications','Certifications')}}{{link('learning','Learning')}}</div></details>
 {{link('contact','Contact')}}</nav>
-<a class="btn outline resume" href="/resume" {% if key=='resume' %}aria-current="page"{% endif %}>{{icon('file')}} Resume</a>
+<a class="btn secondary resume" href="/resume" {% if key=='resume' %}aria-current="page"{% endif %}>{{icon('file')}} Resume</a>
 </div></header>
 <main id="main" class="wrap">{% block main %}{% endblock %}</main>
-<footer><div class="wrap"><span>© 2026 Oshank Agrawal</span>{{socials()}}</div></footer>
+<footer class="site-footer"><div class="wrap footer-pill"><span>© 2026 Oshank Agrawal · Indore, India</span>{{socials()}}</div></footer>
 </body></html>

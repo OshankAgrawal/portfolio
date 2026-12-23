@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi.responses import FileResponse
 from fastapi.templating import Jinja2Templates
 
 from .. import content
@@ -7,6 +8,19 @@ from ..core import ROOT, settings
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=ROOT / "templates")
 visible = [p for p in content.projects if not (settings.production and p.review)]
+resume_pdf = ROOT.parent / ".local" / "approved-resume.pdf"
+
+def resume_ready() -> bool:
+    if not settings.resume_enabled or not resume_pdf.is_file() or resume_pdf.is_symlink():
+        return False
+    with resume_pdf.open("rb") as stream:
+        return stream.read(5) == b"%PDF-"
+
+@router.get("/resume/download")
+def download() -> FileResponse:
+    if not resume_ready():
+        raise HTTPException(404)
+    return FileResponse(resume_pdf, filename="Oshank-Agrawal-Resume.pdf",media_type="application/pdf",headers={"Cache-Control":"no-store"})
 
 
 def render(
@@ -34,6 +48,8 @@ def render(
             project=project,
             projects=visible,
             profile=content,
+            retention_days=settings.retention_days,
+            downloadable=key=="resume" and resume_ready(),
         ),
     )
 

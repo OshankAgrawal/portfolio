@@ -69,19 +69,19 @@ if (canvas) {
     ctx.clearRect(0,0,width,height)
     const mobile = innerWidth <= 680
     const scale = Math.min(width/790,1.4)
-    ctx.fillStyle = '#acb8cb35'
-    for(let x=0;x<width;x+=28) for(let y=10;y<height;y+=28) ctx.fillRect(x,y,1,1)
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.22)'
+    for(let x=0;x<width;x+=28) for(let y=10;y<height;y+=28) ctx.fillRect(x,y,1.5,1.5)
     for (const [a,b] of [[.31,.22],[.87,.21],[.43,.82],[.91,.69]]) {
-      ctx.fillStyle = '#ebd6b075'
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.28)'
       ctx.fillRect(a*width-4,b*height,9,1)
       ctx.fillRect(a*width,b*height-4,1,9)
     }
-    // Sample a folded surface in depth order. The projected folds concentrate the light.
-    const cols = Math.min(220,Math.floor(width/3.6))
-    for (let row=0;row<84;row++) {
-      const z=row/83
-      const warm=z>.27
-      ctx.fillStyle=warm ? (z>.76?'#ffd691':z>.54?'#ffb127':'#eb8416'):'#91bce8'
+    // Sample a folded surface in depth order with soft light-mode slate & tangerine tones.
+    const cols = Math.min(200,Math.floor(width/4))
+    for (let row=0;row<72;row++) {
+      const z=row/71
+      const warm=z>.35
+      ctx.fillStyle=warm ? (z>.78?'rgba(251, 146, 60, 0.35)':z>.56?'rgba(249, 115, 22, 0.26)':'rgba(234, 88, 12, 0.16)'):'rgba(148, 163, 184, 0.28)'
       const pulse=sin(phase+z*4)*.036
       const twist=cos(phase*.65+z*5)*.045
       for(let i=0;i<cols;i++) {
@@ -91,8 +91,8 @@ if (canvas) {
         const y=.52+(z-.5)*.28+(.135+.10*sin(z*PI))*wave+
           .088*cos(13*u-5*z+phase*.48)+twist
         const light=.5+.5*cos(z*16+u*5+phase)
-        const size=(.78+light*.64+z*.62)*(mobile?.76:scale)
-        ctx.globalAlpha=(warm?.48:.28)*(.65+light*.65)+.14
+        const size=(.85+light*.75+z*.65)*(mobile?.75:scale)
+        ctx.globalAlpha=(warm?.55:.4)*(.55+light*.55)
         ctx.fillRect(x*width,y*height,size,size)
       }
     }

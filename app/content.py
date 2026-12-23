@@ -28,11 +28,11 @@ projects = [
         "Generative AI",
         "A searchable library for notes, PDFs, audio and YouTube videos.",
         ["FastAPI", "MongoDB", "Whisper", "T5"],
-        "Finding an idea from a lecture is hard when you remember the topic but forget the exact words or the format.",
+        "A lecture, its slides and my notes often live in three different places. I wanted to search them together.",
         "For my final-year project, I built a Python pipeline to extract text, transcribe speech with Whisper and create summaries with T5. I connected the pipeline to FastAPI and MongoDB so material from different sources could be searched together.",
-        ["Documents & audio", "Text & transcripts", "Semantic index", "Search results"],
-        "The prototype brings summaries and semantic search into one application. A query can match related passages even when their wording differs.",
-        "I’d test searches against a hand-labelled set of passages and compare retrieval quality for transcripts and clean text.",
+        ["Documents & audio", "Text & transcripts", "T5 summaries", "Keyword search"],
+        "The search endpoint matches words in saved summaries. If a summary leaves out a term, searching for that term can miss the source.",
+        "I’d compare keyword and semantic search on the same set of questions and review the missed passages.",
         github + "/Lexient-AI_Powered_Second_Brain",
     ),
     Project(
@@ -44,7 +44,7 @@ projects = [
         "Generated images can look convincing. I wanted to explore which visual patterns a classifier could learn from examples.",
         "I trained a convolutional network in TensorFlow on real and generated images, then built a Streamlit interface for trying individual images.",
         ["Image", "Preprocessing", "CNN inference", "Prediction"],
-        "The app exposes a single-image prediction. An unfamiliar generator or a compressed picture can change the result, so a prediction alone can’t establish provenance.",
+        "The model misclassified 1,573 real images as generated. This result applies to the recorded test set. A prediction alone can’t establish where an image came from.",
         "I’d hold out an entire generator during training and measure false positives on compressed photographs.",
         github + "/Real-vs-AI-Generated-Image-Detection-System",
     ),
@@ -64,13 +64,14 @@ projects = [
         "vehicle-damage",
         "Vehicle Damage Detection",
         "Computer vision",
-        "Comparing model predictions across different views of a vehicle.",
-        ["PyTorch", "Python"],
-        "A single view can hide damage on another side of a vehicle.",
-        "I tested image classification across front, rear and side views and worked on comparing their outputs.",
-        ["Vehicle views", "Classifier", "Per-view scores", "Comparison"],
-        "The test output pairs a predicted class with a probability for each view. These scores don’t establish repair costs or severity.",
-        "I’d test missing views and compare predictions under different lighting.",
+        "Finding and grouping potential damage across frames of a vehicle inspection video.",
+        ["Python", "FastAPI", "YOLO", "OpenCV"],
+        "One scratch can appear in many frames of an inspection video. Counting every detection separately can overstate the damage.",
+        "I tested vehicle images from several angles. The video prototype uses a pretrained YOLO segmentation model and groups detections across frames, keeping the strongest prediction in each group.",
+        ["Inspection video", "Sample frames", "Segment damage", "Group detections"],
+        "Each finding includes a confidence score and a severity estimate based on the size of the detected region. Camera distance affects this estimate, so it needs human review.",
+        "I’d test whether repeated views of the same scratch produce duplicate findings under different lighting.",
+        github + "/AI-Car-Inspection",
         status="In progress",
     ),
     Project(
@@ -100,6 +101,12 @@ projects = [
         review=True,
     ),
 ]
+
+image_test = {
+    "training": 24404, "validation": 10400,
+    "correct": 2947 + 3027, "total": 9200,
+    "revision": "ddc81d10",
+}
 
 sections = {
     "about": (

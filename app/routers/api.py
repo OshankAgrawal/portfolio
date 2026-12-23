@@ -1,8 +1,10 @@
 import logging
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, BackgroundTasks
 from fastapi.responses import JSONResponse
 
+from ..core import settings
+from ..notifications import notify
 from ..schemas import Contact, Error, Failure, Health, Receipt
 from ..services import AttemptLimit, submit
 
@@ -28,9 +30,12 @@ def health() -> Health:
     response_model=Receipt,
     responses={s: {"model": Failure} for s in (422, 429, 500)},
 )
-def contact(data: Contact, request: Request) -> Receipt | JSONResponse:
+def contact(data: Contact, background: BackgroundTasks) -> Receipt | JSONResponse:
     try:
-        return submit(data)
+        receipt = submit(data)
+        if settings.smtp_enabled:
+            background.add_task(notify,settings)
+        return receipt
     except Exception as exc:
         logging.getLogger("portfolio").error(
             '{"event":"contact_failed","type":"%s"}', type(exc).__name__
