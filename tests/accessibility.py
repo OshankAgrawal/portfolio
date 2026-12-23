@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     for width in [1366, 375]:
         if width == 375:
             page.route(
-                "**/site.css",
+                "**/site.css*",
                 lambda route: route.fulfill(
                     content_type="text/css",
                     body=css.replace(

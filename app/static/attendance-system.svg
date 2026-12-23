@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" fill="none" stroke="#60A5FA" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="g" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 40 20M0 20 40 0" opacity=".1"/></pattern>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<g id="s">
+<path d="M132 56V38h18M288 56V38h-18M132 136v18h18M288 136v18h-18" stroke="#F59E0B" stroke-width="3"/>
+<circle cx="210" cy="80" r="22" fill="#1E293B" stroke-width="2.5"/>
+<path d="M168 138c4-22 22-34 42-34s38 12 42 34" fill="#1E293B" stroke-width="2.5"/>
+<path d="M150 96h120" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4"/>
+</g></defs>
+<path d="M0 0H420V190H0Z" fill="url(#g)" stroke="none"/>
+<use href="#s" filter="url(#glow)" opacity=".6"/><use href="#s"/>
+</svg>
