@@ -193,13 +193,11 @@
         <p class="kicker">Get in Touch</p>
         <h2 id="contact-heading">Contact us</h2>
         <p>Have an AI/ML role, Python backend project, or technical question in mind? Send me a message below.</p>
+        {% if downloadable %}
         <div class="actions">
-          {% if downloadable %}
           <a class="btn outline" href="/resume/download" download>{{icon('file')}} Download Resume PDF</a>
-          {% else %}
-          <button type="button" class="btn outline" data-prefill-subject="Resume request">{{icon('file')}} Request Resume PDF</button>
-          {% endif %}
         </div>
+        {% endif %}
       </div>
       {% include 'form.html' %}
     </div>

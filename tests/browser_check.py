@@ -46,10 +46,10 @@ with sync_playwright() as pw:
 
     # Motion controls & inline contact form validation on /
     page.emulate_media(reduced_motion="no-preference")
-    page.goto("/?subject=Resume%20request#contact")
+    page.goto("/#contact")
     page.get_by_label("Pause animation").click()
     page.get_by_label("Play animation").click()
-    assert page.locator("[name=subject]").input_value() == "Resume request"
+    assert page.locator("[name=subject]").input_value() == ""
     page.get_by_label("Name", exact=True).fill("   ")
     page.get_by_label("Email", exact=True).fill("qa@example.com")
     page.get_by_label("Message", exact=True).fill("Portfolio browser test")

@@ -121,9 +121,6 @@ if (form) {
   const button = form.querySelector('button')
   const status = form.querySelector('[role=status]')
   button.disabled = false
-  if (new URLSearchParams(location.search).get('subject') === 'Resume request') {
-    form.elements.subject.value = 'Resume request'
-  }
   form.onsubmit = async event => {
     event.preventDefault()
     const isStatic = document.body.dataset.staticSite === 'true'
@@ -134,7 +131,7 @@ if (form) {
     form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'))
 
     if (isStatic && !staticEndpoint) {
-      status.textContent = 'Direct form delivery isn’t connected yet — please click LinkedIn, GitHub, or Email for Resume above to reach me directly.'
+      status.textContent = 'Direct form delivery isn’t connected yet — please click LinkedIn, GitHub, or Email above to reach me directly.'
       return
     }
 
