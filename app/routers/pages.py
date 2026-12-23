@@ -1,3 +1,5 @@
+import hashlib
+
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.templating import Jinja2Templates
@@ -10,6 +12,15 @@ templates = Jinja2Templates(directory=ROOT / "templates")
 visible = [p for p in content.projects if not (settings.production and p.review)]
 featured = visible[:4]
 resume_pdf = ROOT.parent / ".local" / "approved-resume.pdf"
+
+
+def asset_version(filename: str) -> str:
+    path = ROOT / "static" / filename
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8] if path.is_file() else "1"
+
+
+templates.env.globals["css_v"] = asset_version("site.css")
+templates.env.globals["js_v"] = asset_version("site.js")
 
 
 def resume_ready() -> bool:
