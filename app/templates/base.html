@@ -48,9 +48,12 @@
 <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{icon('menu')}}</button>
 <nav id="nav" aria-label="Main">
   <a href="/#hero" data-section="hero" {% if not key %}aria-current="location"{% endif %}>Home</a>
-  <a href="/#projects" data-section="projects" {% if key in ['projects','project'] %}aria-current="page"{% endif %}>Projects</a>
-  <a href="/#skills" data-section="skills">Skills</a>
   <a href="/#about" data-section="about">About</a>
+  <a href="/#skills" data-section="skills">Skills</a>
+  <a href="/#experience" data-section="experience">Experience</a>
+  <a href="/#projects" data-section="projects" {% if key in ['projects','project'] %}aria-current="page"{% endif %}>Projects</a>
+  <a href="/#achievements" data-section="achievements">Achievements</a>
+  <a href="/#certifications" data-section="certifications">Certifications</a>
   <a href="/#contact" data-section="contact">Contact</a>
 </nav>
 {% if downloadable %}

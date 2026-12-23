@@ -196,6 +196,24 @@ sections = {
             ("Introduction to Generative AI Concepts", "Generative AI foundations"),
         ],
     ),
+    "achievements": (
+        "Achievements",
+        "Academic milestones and recognitions from my studies.",
+        [
+            (
+                "B.Tech in AI & Data Science · 8.57 CGPA",
+                "Samrat Ashok Technological Institute, Vidisha · May 2026",
+            ),
+            (
+                "College Recognition Certificates",
+                "Received college certificates during both first and second year of undergraduate studies.",
+            ),
+            (
+                "Python for Data Science",
+                "Completed certification assessment with a 75% score.",
+            ),
+        ],
+    ),
     "learning": (
         "Learning journey",
         "Experiments and topics I’m studying alongside my projects.",

@@ -109,10 +109,11 @@ button { border: none; background: none; }
 #nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.5vw, 32px);
-  font-size: 14px;
+  gap: clamp(12px, 1.5vw, 22px);
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--muted);
+  white-space: nowrap;
 }
 #nav > a {
   position: relative;
@@ -479,15 +480,49 @@ canvas { display: block; width: 100%; height: 100%; }
   line-height: 1.6;
 }
 
-/* About, Experience & Credentials */
+/* About, Skills & Education, Experience, Achievements */
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+.bio-block h3 { font-size: 18px; margin-bottom: 8px; }
+.bio-block p { font-size: 15.5px; color: var(--body); }
+
+.skills-edu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 36px 56px;
+}
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 12px;
+}
+.cards-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.skill-group h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.entry h3 {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text);
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 40px 56px;
 }
-.bio-block + .bio-block { margin-top: 26px; }
-.bio-block h3 { font-size: 18px; margin-bottom: 8px; }
-.bio-block p { font-size: 15.5px; color: var(--body); }
+.bio-block + .bio-block { margin-top: 0; }
 
 .sub-heading {
   font-size: 13px;
@@ -789,17 +824,23 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .footer-inner .social { margin-top: 0; }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .bar { gap: 14px; }
+  #nav { gap: 12px; font-size: 13px; }
+  .brand { font-size: 15.5px; }
+}
+
 @media (max-width: 960px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid, .cards-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
   .hero-layout { grid-template-columns: 1fr; gap: 28px; }
   .portrait { order: -1; justify-self: start; }
   .portrait img { width: 156px; height: 156px; }
-  .about-grid, .contact-layout, .credentials-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-grid, .contact-layout, .credentials-grid, .skills-edu-grid, .bio-grid { grid-template-columns: 1fr; gap: 28px; }
   .toggle { display: flex; order: 3; }
   .resume { margin-left: auto; }
   #nav {
@@ -824,7 +865,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
 }
 
 @media (max-width: 640px) {
-  .project-grid, .project-grid.two-col, .skills-grid, .case-nav { grid-template-columns: 1fr; }
+  .project-grid, .project-grid.two-col, .skills-grid, .skills-list, .cards-three, .case-nav { grid-template-columns: 1fr; }
   .case-nav-link.next { text-align: left; align-items: flex-start; }
   .facts { grid-template-columns: 1fr; gap: 14px; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
