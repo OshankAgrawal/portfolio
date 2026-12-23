@@ -8,67 +8,90 @@ from ..core import ROOT, settings
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=ROOT / "templates")
 visible = [p for p in content.projects if not (settings.production and p.review)]
+featured = visible[:4]
 resume_pdf = ROOT.parent / ".local" / "approved-resume.pdf"
 
+
 def resume_ready() -> bool:
-    if not settings.resume_enabled or not resume_pdf.is_file() or resume_pdf.is_symlink():
+    if (
+        not settings.resume_enabled
+        or not resume_pdf.is_file()
+        or resume_pdf.is_symlink()
+    ):
         return False
     with resume_pdf.open("rb") as stream:
         return stream.read(5) == b"%PDF-"
+
+
+def base_context(key: str, title: str, description: str) -> dict[str, object]:
+    return dict(
+        key=key,
+        title=title,
+        description=description,
+        profile=content,
+        projects=visible,
+        featured=featured,
+        retention_days=settings.retention_days,
+        downloadable=resume_ready(),
+    )
+
 
 @router.get("/resume/download")
 def download() -> FileResponse:
     if not resume_ready():
         raise HTTPException(404)
-    return FileResponse(resume_pdf, filename="Oshank-Agrawal-Resume.pdf",media_type="application/pdf",headers={"Cache-Control":"no-store"})
-
-
-def render(
-    request: Request,
-    key: str,
-    status: int = 200,
-    project: content.Project | None = None,
-) -> Response:
-    section = content.sections.get(key)
-    title = project.title if project else content.titles[key]
-    description = (
-        project.summary
-        if project
-        else (section[1] if section else content.descriptions[key])
-    )
-    return templates.TemplateResponse(
-        request=request,
-        name="page.html",
-        status_code=status,
-        context=dict(
-            key=key,
-            title=title,
-            description=description,
-            section=section,
-            project=project,
-            projects=visible,
-            profile=content,
-            retention_days=settings.retention_days,
-            downloadable=key=="resume" and resume_ready(),
-        ),
+    return FileResponse(
+        resume_pdf,
+        filename="Oshank-Agrawal-Resume.pdf",
+        media_type="application/pdf",
+        headers={"Cache-Control": "no-store"},
     )
 
 
 @router.get("/")
 def home(request: Request) -> Response:
-    return render(request, "")
+    return templates.TemplateResponse(
+        request=request,
+        name="home.html",
+        context=base_context("", "AI / ML Engineer", content.descriptions[""]),
+    )
+
+
+@router.get("/projects")
+def projects_index(request: Request) -> Response:
+    return templates.TemplateResponse(
+        request=request,
+        name="projects.html",
+        context=base_context(
+            "projects", "All Projects", content.descriptions["projects"]
+        ),
+    )
 
 
 @router.get("/projects/{slug}")
 def detail(request: Request, slug: str) -> Response:
-    for project in visible:
+    for idx, project in enumerate(visible):
         if project.slug == slug:
-            return render(request, "projects", project=project)
+            prev_project = visible[idx - 1] if len(visible) > 1 else None
+            next_project = (
+                visible[(idx + 1) % len(visible)] if len(visible) > 1 else None
+            )
+            ctx = base_context("project", project.title, project.summary)
+            ctx["project"] = project
+            ctx["prev_project"] = prev_project
+            ctx["next_project"] = next_project
+            return templates.TemplateResponse(
+                request=request,
+                name="case_study.html",
+                context=ctx,
+            )
     raise HTTPException(404)
 
 
-@router.get("/{key}")
-def page(request: Request, key: str) -> Response:
-    if key not in content.titles or key == "404":
-        raise HTTPException(404)
-    return render(request, key)
+def render_404(request: Request) -> Response:
+    return templates.TemplateResponse(
+        request=request,
+        name="404.html",
+        status_code=404,
+        context=base_context("404", content.titles["404"], content.descriptions["404"]),
+    )

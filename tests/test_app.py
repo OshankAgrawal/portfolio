@@ -37,25 +37,51 @@ def database(monkeypatch):
 def test_routes():
     titles = set()
     links = set()
-    for path in ["/" + k for k in content.titles if k != "404"] + [
+    active_paths = ["/", "/projects"] + [
         "/projects/" + p.slug for p in content.projects
-    ]:
+    ]
+    for path in active_paths:
         result = client.get(path)
         assert result.status_code == 200, path
         title = re.findall("<title>(.*?)</title>", result.text)[0]
         assert title not in titles
         titles.add(title)
-        links.update(re.findall('(?:href|src)="(/[^"]*)"', result.text))
+        links.update(
+            match.split("#")[0]
+            for match in re.findall('(?:href|src)="(/[^"?]*)"', result.text)
+            if match.split("#")[0]
+        )
+    # Home page shows exactly 4 featured projects and preview modal
+    home_html = client.get("/").text
+    assert home_html.count("data-project-preview") == 4
+    assert 'id="project-modal"' in home_html
+    assert 'id="contact"' in home_html
+    # All projects page shows all visible projects
+    projects_html = client.get("/projects").text
+    assert projects_html.count("data-project-preview") == len(content.projects)
+    # Case study page includes Back to Portfolio and Prev/Next nav
+    detail_html = client.get("/projects/lexient").text
+    assert "Back to Portfolio" in detail_html
+    assert "Previous project" in detail_html and "Next project" in detail_html
     for link in links:
         assert client.get(link).status_code == 200, link
+    # Deleted standalone routes and private paths return branded 404
     for path in [
+        "/about",
+        "/experience",
+        "/skills",
+        "/education",
+        "/certifications",
+        "/learning",
+        "/contact",
+        "/resume",
         "/bad",
         "/projects/unknown",
         "/Data-Source/LinkedIn%20data.pdf",
         "/.env",
     ]:
         result = client.get(path)
-        assert result.status_code == 404 and "Page not found" in result.text
+        assert result.status_code == 404 and "Page not found" in result.text, path
     assert client.get("/api/v1/health").json() == {"status": "ok"}
 
 

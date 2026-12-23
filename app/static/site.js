@@ -1,44 +1,133 @@
 const menu = document.querySelector('.toggle')
-const nav = document.querySelector('nav')
-const more = document.querySelector('details')
+const nav = document.querySelector('#nav')
 function openMenu(open) {
+  if (!menu || !nav) return
   menu.setAttribute('aria-expanded', String(open))
   nav.classList.toggle('open', open)
-  if (!open) more.open = false
 }
-menu.onclick = () => openMenu(!nav.classList.contains('open'))
+menu?.addEventListener('click', () => openMenu(!nav.classList.contains('open')))
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return
-  if (more.open) {
-    more.open = false
-    more.querySelector('summary').focus()
-  } else if (nav.classList.contains('open')) {
+  if (e.key === 'Escape' && nav?.classList.contains('open')) {
     openMenu(false)
-    menu.focus()
+    menu?.focus()
   }
 })
 document.addEventListener('click', e => {
-  if (!more.contains(e.target)) more.open = false
-  if (!nav.contains(e.target) && !menu.contains(e.target)) openMenu(false)
+  if (nav && menu && !nav.contains(e.target) && !menu.contains(e.target)) {
+    openMenu(false)
+  }
 })
+nav?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => openMenu(false))
+})
+
+// Scroll-spy for single-page landing sections
+const sections = document.querySelectorAll('.scroll-section[id]')
+const navLinks = document.querySelectorAll('#nav a[data-section]')
+if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+  const setActive = id => {
+    navLinks.forEach(link => {
+      const match = link.dataset.section === id
+      link.classList.toggle('active', match)
+      if (match) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id)
+      })
+    },
+    { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+  )
+  sections.forEach(sec => observer.observe(sec))
+}
+
+// Concise project preview modal before opening dedicated case study page
+const modal = document.getElementById('project-modal')
+if (modal && typeof modal.showModal === 'function') {
+  const mMeta = document.getElementById('modal-meta')
+  const mImg = document.getElementById('modal-img')
+  const mTitle = document.getElementById('modal-title')
+  const mSummary = document.getElementById('modal-summary')
+  const mProblem = document.getElementById('modal-problem')
+  const mTags = document.getElementById('modal-tags')
+  const mFull = document.getElementById('modal-full-link')
+  const mRepo = document.getElementById('modal-repo-link')
+  let lastTrigger = null
+
+  document.querySelectorAll('[data-project-preview]').forEach(card => {
+    card.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+      event.preventDefault()
+      lastTrigger = card
+      const { slug, title, category, status, summary, problem, stack, repo } = card.dataset
+      mMeta.textContent = `${category} · ${status}`
+      mImg.src = `/static/${slug}.svg`
+      mImg.alt = `${title} architecture preview`
+      mTitle.textContent = title
+      mSummary.textContent = summary
+      mProblem.textContent = problem
+      mTags.innerHTML = ''
+      ;(stack || '').split('|').filter(Boolean).forEach(tag => {
+        const span = document.createElement('span')
+        span.textContent = tag
+        mTags.appendChild(span)
+      })
+      mFull.href = `/projects/${slug}`
+      if (repo) {
+        mRepo.href = repo
+        mRepo.hidden = false
+      } else {
+        mRepo.hidden = true
+      }
+      modal.showModal()
+    })
+  })
+
+  modal.querySelectorAll('[data-modal-close]').forEach(btn => {
+    btn.addEventListener('click', () => modal.close())
+  })
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close()
+  })
+  modal.addEventListener('close', () => {
+    lastTrigger?.focus()
+  })
+}
+
+// Prefill Resume request subject on inline contact form
 const form = document.querySelector('form')
+document.querySelectorAll('[data-prefill-subject]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!form) return
+    form.elements.subject.value = btn.dataset.prefillSubject
+    form.elements.name.focus()
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  })
+})
+
 if (form) {
   const button = form.querySelector('button')
   const status = form.querySelector('[role=status]')
   button.disabled = false
-  if (new URLSearchParams(location.search).get('subject') === 'Resume request')
+  if (new URLSearchParams(location.search).get('subject') === 'Resume request') {
     form.elements.subject.value = 'Resume request'
+  }
   form.onsubmit = async event => {
     event.preventDefault()
     const data = Object.fromEntries(new FormData(form))
     if (!data.subject.trim()) delete data.subject
-    form.querySelectorAll('label span').forEach(el => el.textContent = '')
+    form.querySelectorAll('label span').forEach(el => (el.textContent = ''))
     form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'))
     button.disabled = true
     status.textContent = 'Sending…'
     try {
       const response = await fetch(form.action, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
       })
       const result = await response.json()
       if (response.ok && result.success) {
@@ -47,14 +136,16 @@ if (form) {
       } else {
         status.textContent = result.error.message
         for (const [field, hint] of Object.entries(result.error.fields || {})) {
-          document.getElementById(field+'-error').textContent = hint
-          form.elements[field].setAttribute('aria-invalid','true')
+          document.getElementById(field + '-error').textContent = hint
+          form.elements[field].setAttribute('aria-invalid', 'true')
         }
         form.querySelector('[aria-invalid]')?.focus()
       }
     } catch {
       status.textContent = 'Couldn’t confirm delivery. Check your connection and try again.'
-    } finally { button.disabled = false }
+    } finally {
+      button.disabled = false
+    }
   }
 }
 
@@ -64,66 +155,81 @@ if (canvas) {
   const motion = document.querySelector('.motion')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let width, height, frame, last = 0, phase = 0, paused = reduced.matches
-  const {sin,cos,PI} = Math
+  const { sin, cos, PI } = Math
   function draw() {
-    ctx.clearRect(0,0,width,height)
+    ctx.clearRect(0, 0, width, height)
     const mobile = innerWidth <= 680
-    const scale = Math.min(width/790,1.4)
+    const scale = Math.min(width / 790, 1.4)
     ctx.fillStyle = 'rgba(148, 163, 184, 0.22)'
-    for(let x=0;x<width;x+=28) for(let y=10;y<height;y+=28) ctx.fillRect(x,y,1.5,1.5)
-    for (const [a,b] of [[.31,.22],[.87,.21],[.43,.82],[.91,.69]]) {
+    for (let x = 0; x < width; x += 28) for (let y = 10; y < height; y += 28) ctx.fillRect(x, y, 1.5, 1.5)
+    for (const [a, b] of [[0.31, 0.22], [0.87, 0.21], [0.43, 0.82], [0.91, 0.69]]) {
       ctx.fillStyle = 'rgba(249, 115, 22, 0.28)'
-      ctx.fillRect(a*width-4,b*height,9,1)
-      ctx.fillRect(a*width,b*height-4,1,9)
+      ctx.fillRect(a * width - 4, b * height, 9, 1)
+      ctx.fillRect(a * width, b * height - 4, 1, 9)
     }
-    // Sample a folded surface in depth order with soft light-mode slate & tangerine tones.
-    const cols = Math.min(200,Math.floor(width/4))
-    for (let row=0;row<72;row++) {
-      const z=row/71
-      const warm=z>.35
-      ctx.fillStyle=warm ? (z>.78?'rgba(251, 146, 60, 0.35)':z>.56?'rgba(249, 115, 22, 0.26)':'rgba(234, 88, 12, 0.16)'):'rgba(148, 163, 184, 0.28)'
-      const pulse=sin(phase+z*4)*.036
-      const twist=cos(phase*.65+z*5)*.045
-      for(let i=0;i<cols;i++) {
-        const x=i/cols
-        const u=mobile ? .16+x*.84 : x
-        const wave=sin(u*8.7+z*3.9-1.85+pulse*7)
-        const y=.52+(z-.5)*.28+(.135+.10*sin(z*PI))*wave+
-          .088*cos(13*u-5*z+phase*.48)+twist
-        const light=.5+.5*cos(z*16+u*5+phase)
-        const size=(.85+light*.75+z*.65)*(mobile?.75:scale)
-        ctx.globalAlpha=(warm?.55:.4)*(.55+light*.55)
-        ctx.fillRect(x*width,y*height,size,size)
+    const cols = Math.min(200, Math.floor(width / 4))
+    for (let row = 0; row < 72; row++) {
+      const z = row / 71
+      const warm = z > 0.35
+      ctx.fillStyle = warm
+        ? z > 0.78
+          ? 'rgba(251, 146, 60, 0.35)'
+          : z > 0.56
+            ? 'rgba(249, 115, 22, 0.26)'
+            : 'rgba(234, 88, 12, 0.16)'
+        : 'rgba(148, 163, 184, 0.28)'
+      const pulse = sin(phase + z * 4) * 0.036
+      const twist = cos(phase * 0.65 + z * 5) * 0.045
+      for (let i = 0; i < cols; i++) {
+        const x = i / cols
+        const u = mobile ? 0.16 + x * 0.84 : x
+        const wave = sin(u * 8.7 + z * 3.9 - 1.85 + pulse * 7)
+        const y =
+          0.52 +
+          (z - 0.5) * 0.28 +
+          (0.135 + 0.1 * sin(z * PI)) * wave +
+          0.088 * cos(13 * u - 5 * z + phase * 0.48) +
+          twist
+        const light = 0.5 + 0.5 * cos(z * 16 + u * 5 + phase)
+        const size = (0.85 + light * 0.75 + z * 0.65) * (mobile ? 0.75 : scale)
+        ctx.globalAlpha = (warm ? 0.55 : 0.4) * (0.55 + light * 0.55)
+        ctx.fillRect(x * width, y * height, size, size)
       }
     }
-    ctx.globalAlpha=1
+    ctx.globalAlpha = 1
   }
   function animate(now) {
-    if (now-last>45) {
-      phase+=Math.min(now-last,100)*.00042
+    if (now - last > 45) {
+      phase += Math.min(now - last, 100) * 0.00042
       draw()
-      last=now
+      last = now
     }
-    frame=requestAnimationFrame(animate)
+    frame = requestAnimationFrame(animate)
   }
   function update() {
     cancelAnimationFrame(frame)
-    motion.hidden=reduced.matches
-    motion.textContent=paused?'▶':'Ⅱ'
-    motion.setAttribute('aria-label',paused?'Play animation':'Pause animation')
-    if (!paused && !document.hidden) frame=requestAnimationFrame(animate)
+    motion.hidden = reduced.matches
+    motion.textContent = paused ? '▶' : 'Ⅱ'
+    motion.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation')
+    if (!paused && !document.hidden) frame = requestAnimationFrame(animate)
   }
-  new ResizeObserver(()=>{
-    const dpr=Math.min(devicePixelRatio,2)
-    width=canvas.clientWidth
-    height=canvas.clientHeight
-    canvas.width=width*dpr
-    canvas.height=height*dpr
-    ctx.setTransform(dpr,0,0,dpr,0,0)
+  new ResizeObserver(() => {
+    const dpr = Math.min(devicePixelRatio, 2)
+    width = canvas.clientWidth
+    height = canvas.clientHeight
+    canvas.width = width * dpr
+    canvas.height = height * dpr
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     draw()
   }).observe(canvas)
-  motion.onclick=()=>{paused=!paused;update()}
-  reduced.onchange=()=>{paused=reduced.matches;update()}
-  document.addEventListener('visibilitychange',update)
+  motion.onclick = () => {
+    paused = !paused
+    update()
+  }
+  reduced.onchange = () => {
+    paused = reduced.matches
+    update()
+  }
+  document.addEventListener('visibilitychange', update)
   update()
 }

@@ -6,20 +6,8 @@ from playwright.sync_api import sync_playwright
 
 axe = Path(".local/qa/node_modules/axe-core/axe.min.js").read_text("utf-8")
 css = Path("app/static/site.css").read_text("utf-8")
-routes = [
-    "/",
-    "/about",
-    "/experience",
-    "/contact",
-    "/skills",
-    "/resume",
-    "/education",
-    "/learning",
-    "/certifications",
-    "/projects",
-    "/missing",
-]
-issues: set[tuple[str, str, str]] = set()
+routes = ["/", "/projects", "/missing"]
+issues: set[tuple[str, str, str, str]] = set()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     page = browser.new_page(base_url="http://127.0.0.1:8000", reduced_motion="reduce")

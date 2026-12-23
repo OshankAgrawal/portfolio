@@ -56,4 +56,4 @@ async def invalid(request: Request, exc: RequestValidationError) -> Response:
 async def missing(request: Request, exc: Exception) -> Response:
     if request.url.path.startswith("/api/"):
         return api.failure(404, "NOT_FOUND", "Endpoint not found.")
-    return pages.render(request, "404", status=404)
+    return pages.render_404(request)
