@@ -120,17 +120,24 @@
       </div>
     </div>
     <div class="cards-three">
-      {% for heading, detail in profile.sections['achievements'][2] %}
+      {% for heading, detail, proof_links in profile.sections['achievements'][2] %}
       <article class="skill-group">
         <h3>{{heading}}</h3>
         <p>{{detail}}</p>
+        {% if proof_links %}
+        <div class="link-row">
+          {% for label, url in proof_links %}
+          <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">{{label}} {{icon('out')}}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </article>
       {% endfor %}
     </div>
     <div class="coding-profiles" aria-label="Coding profiles">
       <span class="profiles-label">Coding profiles:</span>
       {% for label, handle, url in profile.coding_profiles %}
-      <a class="text-link" href="{{url}}">{{label}} ({{handle}}) {{icon('out')}}</a>
+      <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">{{label}} ({{handle}}) {{icon('out')}}</a>
       {% endfor %}
     </div>
   </section>
@@ -143,10 +150,15 @@
       </div>
     </div>
     <div class="certs-grid">
-      {% for row in profile.sections['certifications'][2] %}
-      <article class="entry">
-        <h3>{{row[0]}}</h3>
-        <p class="entry-meta">{{row[1]}}</p>
+      {% for title, issuer, cert_url in profile.sections['certifications'][2] %}
+      <article class="entry cert-entry">
+        <div>
+          <h3>{{title}}</h3>
+          <p class="entry-meta">{{issuer}}</p>
+        </div>
+        {% if cert_url %}
+        <a class="text-link cert-link" href="{{cert_url}}" target="_blank" rel="noopener noreferrer">Certificate {{icon('out')}}</a>
+        {% endif %}
       </article>
       {% endfor %}
     </div>

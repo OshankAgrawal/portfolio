@@ -3,6 +3,7 @@ from dataclasses import dataclass
 github = "https://github.com/OshankAgrawal"
 linkedin = "https://www.linkedin.com/in/oshankagrawal/"
 coding_profiles = [
+    ("Codolio", "oshankagrawal", "https://codolio.com/profile/oshankagrawal"),
     ("LeetCode", "oshankagrawal", "https://leetcode.com/u/oshankagrawal/"),
     ("GeeksforGeeks", "oshankahgtx", "https://www.geeksforgeeks.org/user/oshankahgtx/"),
     ("HackerRank", "oshankagrawal", "https://www.hackerrank.com/profile/oshankagrawal"),
@@ -23,6 +24,7 @@ class Project:
     result: str
     next_step: str
     repo: str = ""
+    demo: str = ""
     status: str = "Prototype"
     review: bool = False
 
@@ -53,6 +55,7 @@ projects = [
         "The model misclassified 1,573 real images as generated on the recorded test set. A prediction alone can’t establish where an image came from.",
         "I’d hold out an entire generator during training and measure false positives on compressed photographs.",
         github + "/Real-vs-AI-Generated-Image-Detection-System",
+        demo="https://real-vs-ai-generated-image-detection-system.streamlit.app/",
     ),
     Project(
         "machine-monitoring",
@@ -91,7 +94,7 @@ projects = [
         ["Upload PDF/text", "Chunk & embed", "FAISS retrieval", "Gemini answer"],
         "Answers stay grounded in retrieved document chunks rather than requiring the full file in context. Response quality still depends on chunk size and document clarity.",
         "I’d add page-level citations and test retrieval recall across multi-document queries.",
-        github,
+        github + "/Document-ChatBot",
         status="Completed",
     ),
     Project(
@@ -119,7 +122,7 @@ projects = [
         ["Raw records", "Clean & transform", "Visual EDA", "Summary report"],
         "Produced clear charts and summary statistics exploring preventive health patterns. Intended strictly as an educational analysis, not medical diagnosis.",
         "I’d add interactive filtering and compare anomaly thresholds across age cohorts.",
-        github,
+        github + "/Data-Analysis-Project/blob/main/Health_Monitoring_%26_Analysis.ipynb",
         status="Completed",
     ),
     Project(
@@ -133,6 +136,7 @@ projects = [
         ["Catalog CSV", "Excel prep", "KPI & filters", "Tableau dashboard"],
         "Enables interactive exploration of how content types and genres evolved over time.",
         "I’d add a refresh pipeline and compare regional catalog growth normalized by year.",
+        demo="https://public.tableau.com/app/profile/oshank.agrawal/viz/NetflixDashboard_17361073844590/Dashboard1",
         status="Completed",
     ),
     Project(
@@ -270,26 +274,43 @@ sections = {
             (
                 "NCACSIT-2025 Research Paper",
                 "Presented “Lexient: A Sentient AI Brain For Lifelong Learners” at the NCACSIT-2025 National Conference.",
+                [
+                    ("Research Paper", "https://drive.google.com/file/d/1K7Fqbl-Xim83YgrJk_ajBrHwjq6n0wJu/view?usp=drive_link"),
+                    ("Conference Certificate", "https://drive.google.com/file/d/1awXXX3WdbGNzQ3UKeGQ26aUfY4nnAGLV/view?usp=drive_link"),
+                ],
             ),
             (
                 "1st Rank in Branch (2 Years)",
                 "Secured 1st rank in the AI & Data Science branch during both first and second year at SATI Vidisha.",
+                [
+                    ("1st Year", "https://drive.google.com/file/d/1OgM8UcZO1qgjAzWzhqqY5H-_2jjGMHOu/view?usp=drive_link"),
+                    ("2nd Year", "https://drive.google.com/file/d/1W27tNzAO_8v7fcsEYceV0UI1uXRJ5jec/view?usp=drive_link"),
+                ],
             ),
             (
                 "3rd Rank · Code Mantra",
                 "Placed 3rd in the Code Mantra coding competition at Technovision in both 2024 and 2025.",
+                [
+                    ("2024", "https://drive.google.com/file/d/1byYnUaMy-qH-YHgAIHDMgX-mMvwM-ref/view?usp=drive_link"),
+                    ("2025", "https://drive.google.com/file/d/1x7HEs-KyP7V7iMwPEL2aqJymxd6ndYfR/view?usp=drive_link"),
+                ],
             ),
             (
                 "600+ DSA Problems Solved",
                 "Solved 600+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, HackerRank, and CodeStudio.",
+                [
+                    ("View Codolio", "https://codolio.com/profile/oshankagrawal"),
+                ],
             ),
             (
                 "SMS Spam Detection (>95% Accuracy)",
                 "Delivered an end-to-end NLP classification pipeline during the Edunet Foundation internship.",
+                [],
             ),
             (
                 "B.Tech CGPA 8.57",
                 "Graduated in Artificial Intelligence and Data Science from Samrat Ashok Technological Institute.",
+                [],
             ),
         ],
     ),
@@ -297,18 +318,18 @@ sections = {
         "Certifications",
         "Verified courses and credentials across AI, machine learning, data science, and generative AI.",
         [
-            ("5-Day AI Agents Intensive Course with Google", "Google · AI Agents"),
-            ("Generative AI and ChatGPT", "GeeksforGeeks · 2026"),
-            ("Python for Data Science", "NPTEL · 2025"),
-            ("Introduction to Machine Learning", "NPTEL · 2025"),
-            ("Introduction to Data Science", "Cisco Networking Academy · 2024"),
-            ("Data Science", "IBM SkillBuild · 2024"),
-            ("Introduction to Data Science", "Infosys Springboard · 2024"),
-            ("Introduction to Artificial Intelligence", "Infosys Springboard · 2024"),
-            ("Introduction to Deep Learning", "Infosys Springboard · 2024"),
-            ("Introduction to Natural Language Processing", "Infosys Springboard · 2024"),
-            ("Introduction to Generative AI", "Generative AI"),
-            ("Introduction to Generative AI Concepts", "Generative AI Foundations"),
+            ("Python for Data Science", "NPTEL · 2025", "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S33880023201333995.pdf"),
+            ("Introduction to Machine Learning", "NPTEL · 2025", "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs46/Course/NPTEL25CS46S34280118204389684.pdf"),
+            ("Generative AI and ChatGPT", "GeeksforGeeks · 2026", "https://media.geeksforgeeks.org/courses/certificates/664f26144f612ad45fea1d2a21f38df9.pdf"),
+            ("Introduction to Data Science", "Cisco Networking Academy · 2024", "https://www.credly.com/badges/d38961df-147e-42fc-ba02-09e06ef8d087/print"),
+            ("Data Science", "IBM SkillBuild · 2024", "https://www.credly.com/badges/8136959b-c752-4cce-99fa-7021239096c8/print"),
+            ("Introduction to Data Science", "Infosys Springboard · 2024", "https://drive.google.com/file/d/1L4y0vH7unbpfdu9eH2TJerXBynreE96i/view?usp=sharing"),
+            ("Introduction to Artificial Intelligence", "Infosys Springboard · 2024", "https://drive.google.com/file/d/1P1QYN5oqhuQF_EnNpvcnzgwalE816Ll_/view?usp=drive_link"),
+            ("Introduction to Deep Learning", "Infosys Springboard · 2024", "https://drive.google.com/file/d/1BzL-9i8xLNP226l8a3Zu6s5cYaXZe2VE/view?usp=drive_link"),
+            ("Introduction to Natural Language Processing", "Infosys Springboard · 2024", "https://drive.google.com/file/d/1TyKcMoVUbLfiObxwjNS6_8Nz3tNl4kcx/view?usp=drive_link"),
+            ("5-Day AI Agents Intensive Course with Google", "Google · AI Agents", ""),
+            ("Introduction to Generative AI", "Generative AI", ""),
+            ("Introduction to Generative AI Concepts", "Generative AI Foundations", ""),
         ],
     ),
     "learning": (

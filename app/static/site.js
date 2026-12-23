@@ -54,6 +54,7 @@ if (modal && typeof modal.showModal === 'function') {
   const mProblem = document.getElementById('modal-problem')
   const mTags = document.getElementById('modal-tags')
   const mFull = document.getElementById('modal-full-link')
+  const mDemo = document.getElementById('modal-demo-link')
   const mRepo = document.getElementById('modal-repo-link')
   let lastTrigger = null
 
@@ -62,7 +63,7 @@ if (modal && typeof modal.showModal === 'function') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
       event.preventDefault()
       lastTrigger = card
-      const { slug, title, category, status, summary, problem, stack, repo } = card.dataset
+      const { slug, title, category, status, summary, problem, stack, repo, demo } = card.dataset
       mMeta.textContent = `${category} · ${status}`
       mImg.src = `/static/${slug}.svg`
       mImg.alt = `${title} architecture preview`
@@ -76,6 +77,14 @@ if (modal && typeof modal.showModal === 'function') {
         mTags.appendChild(span)
       })
       mFull.href = `/projects/${slug}`
+      if (mDemo) {
+        if (demo) {
+          mDemo.href = demo
+          mDemo.hidden = false
+        } else {
+          mDemo.hidden = true
+        }
+      }
       if (repo) {
         mRepo.href = repo
         mRepo.hidden = false

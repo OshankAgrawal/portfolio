@@ -41,9 +41,10 @@
       <p>{{project.next_step}}</p>
     </div>
 
-    {% if project.repo %}
+    {% if project.repo or project.demo %}
     <div class="actions">
-      <a class="btn primary" href="{{project.repo}}">{{icon('github')}} View on GitHub {{icon('out')}}</a>
+      {% if project.demo %}<a class="btn primary" href="{{project.demo}}">Live Demo {{icon('out')}}</a>{% endif %}
+      {% if project.repo %}<a class="btn {{'outline' if project.demo else 'primary'}}" href="{{project.repo}}">{{icon('github')}} View on GitHub {{icon('out')}}</a>{% endif %}
     </div>
     {% endif %}
   </article>
