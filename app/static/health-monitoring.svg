@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" fill="none" stroke="#34D399" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="g" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 40 20M0 20 40 0" opacity=".1"/></pattern>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<g id="s">
+<rect x="74" y="34" width="272" height="122" rx="12" fill="#1E293B" stroke-width="2"/>
+<path d="M92 98h42l14-36 20 72 18-56 14 20h48l12-18 14 18h54" stroke-width="3"/>
+<path d="M92 132h236" opacity=".35" stroke-width="1.5"/>
+</g></defs>
+<path d="M0 0H420V190H0Z" fill="url(#g)" stroke="none"/>
+<use href="#s" filter="url(#glow)" opacity=".65"/><use href="#s"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" fill="none" stroke="#F59E0B" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="g" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 40 20M0 20 40 0" opacity=".1"/></pattern>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<g id="s">
+<ellipse cx="145" cy="56" rx="52" ry="15" fill="#1E293B" stroke-width="2"/>
+<path d="M93 56v78c0 8.3 23.3 15 52 15s52-6.7 52-15V56" fill="#1E293B" stroke-width="2"/>
+<path d="M93 84c0 8.3 23.3 15 52 15s52-6.7 52-15M93 111c0 8.3 23.3 15 52 15s52-6.7 52-15" stroke-width="1.8"/>
+<path d="M202 95h38m-8-8 8 8-8 8" stroke="#60A5FA" stroke-width="2.5"/>
+<rect x="246" y="48" width="106" height="94" rx="10" fill="#1E293B" stroke="#60A5FA" stroke-width="2"/>
+<path d="M262 72h32M262 92h72M262 110h54M262 126h64" stroke="#93C5FD" stroke-width="2"/>
+</g></defs>
+<path d="M0 0H420V190H0Z" fill="url(#g)" stroke="none"/>
+<use href="#s" filter="url(#glow)" opacity=".6"/><use href="#s"/>
+</svg>

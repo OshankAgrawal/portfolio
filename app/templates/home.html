@@ -127,6 +127,12 @@
       </article>
       {% endfor %}
     </div>
+    <div class="coding-profiles" aria-label="Coding profiles">
+      <span class="profiles-label">Coding profiles:</span>
+      {% for label, handle, url in profile.coding_profiles %}
+      <a class="text-link" href="{{url}}">{{label}} ({{handle}}) {{icon('out')}}</a>
+      {% endfor %}
+    </div>
   </section>
 
   <section id="certifications" class="section scroll-section" aria-labelledby="certifications-heading">
@@ -136,7 +142,7 @@
         <h2 id="certifications-heading">Certifications</h2>
       </div>
     </div>
-    <div class="timeline">
+    <div class="certs-grid">
       {% for row in profile.sections['certifications'][2] %}
       <article class="entry">
         <h3>{{row[0]}}</h3>
@@ -144,7 +150,7 @@
       </article>
       {% endfor %}
     </div>
-    <p class="learning-inline"><strong>Currently exploring:</strong> LangGraph, Model Context Protocol, and retrieval quality evaluation.</p>
+    <p class="learning-inline"><strong>Currently exploring:</strong> LangGraph, Model Context Protocol (MCP), and retrieval quality evaluation.</p>
   </section>
 
   <section id="contact" class="section scroll-section" aria-labelledby="contact-heading">
