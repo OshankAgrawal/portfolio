@@ -126,29 +126,34 @@ if (form) {
   }
   form.onsubmit = async event => {
     event.preventDefault()
-    if (document.body.dataset.staticSite === 'true') {
-      status.textContent = 'This static GitHub Pages preview cannot store form submissions. Please reach out via LinkedIn or GitHub.'
-      return
-    }
+    const isStatic = document.body.dataset.staticSite === 'true'
+    const staticEndpoint = document.body.dataset.formEndpoint || ''
     const data = Object.fromEntries(new FormData(form))
-    if (!data.subject.trim()) delete data.subject
+    if (!data.subject?.trim()) delete data.subject
     form.querySelectorAll('label span').forEach(el => (el.textContent = ''))
     form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'))
+
+    if (isStatic && !staticEndpoint) {
+      status.textContent = 'Direct form delivery isn’t connected yet — please click LinkedIn, GitHub, or Email for Resume above to reach me directly.'
+      return
+    }
+
     button.disabled = true
     status.textContent = 'Sending…'
     try {
-      const response = await fetch(form.action, {
+      const targetUrl = isStatic ? staticEndpoint : form.action
+      const response = await fetch(targetUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
       })
-      const result = await response.json()
-      if (response.ok && result.success) {
+      const result = await response.json().catch(() => ({}))
+      if (response.ok && (isStatic || result.success)) {
         form.reset()
-        status.textContent = result.message
+        status.textContent = result.message || 'Thanks! Your message has been sent.'
       } else {
-        status.textContent = result.error.message
-        for (const [field, hint] of Object.entries(result.error.fields || {})) {
+        status.textContent = result.error?.message || 'Unable to send your message right now. Please use LinkedIn, GitHub, or Email below.'
+        for (const [field, hint] of Object.entries(result.error?.fields || {})) {
           document.getElementById(field + '-error').textContent = hint
           form.elements[field].setAttribute('aria-invalid', 'true')
         }

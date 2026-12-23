@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 github = "https://github.com/OshankAgrawal"
 linkedin = "https://www.linkedin.com/in/oshankagrawal/"
+email = "oshankagrawal@gmail.com"
 coding_profiles = [
     ("Codolio", "oshankagrawal", "https://codolio.com/profile/oshankagrawal"),
     ("LeetCode", "oshankagrawal", "https://leetcode.com/u/oshankagrawal/"),

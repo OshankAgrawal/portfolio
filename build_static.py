@@ -18,8 +18,8 @@ ROOT = Path(__file__).parent
 STATIC_SRC = ROOT / "app" / "static"
 
 
-def rewrite_links(html: str, base_path: str) -> str:
-    """Prefix root-relative URLs with base_path and add static-mode marker."""
+def rewrite_links(html: str, base_path: str, form_endpoint: str = "") -> str:
+    """Prefix root-relative URLs with base_path and add static-mode markers."""
     if base_path:
         # Rewrite href="/...", src="/...", action="/..." (skip protocol-relative "//")
         def _repl(match: re.Match[str]) -> str:
@@ -35,15 +35,19 @@ def rewrite_links(html: str, base_path: str) -> str:
             f"mImg.src = `{base_path}/static/",
         )
     # Mark body so site.js knows it is running on static GitHub Pages
-    html = html.replace(
-        "<body>",
-        f'<body data-static-site="true" data-base-path="{base_path}">',
-        1,
-    )
+    attrs = f'data-static-site="true" data-base-path="{base_path}"'
+    if form_endpoint:
+        attrs += f' data-form-endpoint="{form_endpoint}"'
+    html = html.replace("<body>", f"<body {attrs}>", 1)
     return html
 
 
-def build(out_dir: Path, base_path: str = "", include_drafts: bool = False) -> None:
+def build(
+    out_dir: Path,
+    base_path: str = "",
+    include_drafts: bool = False,
+    form_endpoint: str = "",
+) -> None:
     base_path = base_path.rstrip("/")
     if base_path and not base_path.startswith("/"):
         base_path = "/" + base_path
@@ -95,13 +99,14 @@ def build(out_dir: Path, base_path: str = "", include_drafts: bool = False) -> N
         if response.status_code != 200:
             raise RuntimeError(f"Failed to render {route}: HTTP {response.status_code}")
         target.parent.mkdir(parents=True, exist_ok=True)
-        html = rewrite_links(response.text, base_path)
+        html = rewrite_links(response.text, base_path, form_endpoint=form_endpoint)
         target.write_text(html, encoding="utf-8")
 
     # Render branded 404.html for GitHub Pages
     not_found = client.get("/__static_404__")
     (out_dir / "404.html").write_text(
-        rewrite_links(not_found.text, base_path), encoding="utf-8"
+        rewrite_links(not_found.text, base_path, form_endpoint=form_endpoint),
+        encoding="utf-8",
     )
 
     # Disable Jekyll processing on GitHub Pages
@@ -124,8 +129,18 @@ def main() -> None:
         action="store_true",
         help="Include review-only draft case studies (excluded by default).",
     )
+    parser.add_argument(
+        "--form-endpoint",
+        default=os.environ.get("CONTACT_FORM_ENDPOINT", ""),
+        help="Optional Formspree/Web3Forms endpoint URL for static contact delivery.",
+    )
     args = parser.parse_args()
-    build(Path(args.out), base_path=args.base_path, include_drafts=args.include_drafts)
+    build(
+        Path(args.out),
+        base_path=args.base_path,
+        include_drafts=args.include_drafts,
+        form_endpoint=args.form_endpoint.strip(),
+    )
 
 
 if __name__ == "__main__":
