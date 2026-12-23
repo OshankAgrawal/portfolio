@@ -175,24 +175,24 @@ if (canvas) {
     ctx.clearRect(0, 0, width, height)
     const mobile = innerWidth <= 680
     const scale = Math.min(width / 790, 1.4)
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.22)'
+    ctx.fillStyle = 'rgba(100, 116, 139, 0.28)'
     for (let x = 0; x < width; x += 28) for (let y = 10; y < height; y += 28) ctx.fillRect(x, y, 1.5, 1.5)
     for (const [a, b] of [[0.31, 0.22], [0.87, 0.21], [0.43, 0.82], [0.91, 0.69]]) {
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.28)'
-      ctx.fillRect(a * width - 4, b * height, 9, 1)
-      ctx.fillRect(a * width, b * height - 4, 1, 9)
+      ctx.fillStyle = 'rgba(234, 88, 12, 0.5)'
+      ctx.fillRect(a * width - 5, b * height, 11, 1.4)
+      ctx.fillRect(a * width, b * height - 5, 1.4, 11)
     }
-    const cols = Math.min(200, Math.floor(width / 4))
-    for (let row = 0; row < 72; row++) {
-      const z = row / 71
-      const warm = z > 0.35
+    const cols = Math.min(210, Math.floor(width / 3.8))
+    for (let row = 0; row < 76; row++) {
+      const z = row / 75
+      const warm = z > 0.34
       ctx.fillStyle = warm
-        ? z > 0.78
-          ? 'rgba(251, 146, 60, 0.35)'
-          : z > 0.56
-            ? 'rgba(249, 115, 22, 0.26)'
-            : 'rgba(234, 88, 12, 0.16)'
-        : 'rgba(148, 163, 184, 0.28)'
+        ? z > 0.76
+          ? 'rgba(249, 115, 22, 0.68)'
+          : z > 0.54
+            ? 'rgba(234, 88, 12, 0.54)'
+            : 'rgba(194, 65, 12, 0.38)'
+        : 'rgba(71, 85, 105, 0.42)'
       const pulse = sin(phase + z * 4) * 0.036
       const twist = cos(phase * 0.65 + z * 5) * 0.045
       for (let i = 0; i < cols; i++) {
@@ -206,8 +206,8 @@ if (canvas) {
           0.088 * cos(13 * u - 5 * z + phase * 0.48) +
           twist
         const light = 0.5 + 0.5 * cos(z * 16 + u * 5 + phase)
-        const size = (0.85 + light * 0.75 + z * 0.65) * (mobile ? 0.75 : scale)
-        ctx.globalAlpha = (warm ? 0.55 : 0.4) * (0.55 + light * 0.55)
+        const size = (1.1 + light * 0.9 + z * 0.75) * (mobile ? 0.78 : scale)
+        ctx.globalAlpha = (warm ? 0.72 : 0.54) * (0.6 + light * 0.5)
         ctx.fillRect(x * width, y * height, size, size)
       }
     }
