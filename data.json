@@ -1,0 +1,776 @@
+{
+  "profile": {
+    "brand_name": "Oshank Agrawal",
+    "full_name": "Oshank Agrawal",
+    "headline": "AI / ML Engineer",
+    "location": "Indore, India",
+    "availability_badge": "AI / ML Engineer · Indore, India",
+    "tagline": "I build practical AI applications combining computer vision, generative AI, and Python backend systems.",
+    "portrait_image": "/static/profile.jpg",
+    "portrait_alt": "Portrait of Oshank Agrawal",
+    "resume_url": "",
+    "meta_description": "AI and machine learning engineer working in computer vision, generative AI, and Python backend development.",
+    "projects_meta_description": "Explore my work in computer vision, generative AI, agentic workflows, and data analysis.",
+    "facts": [
+      {
+        "label": "Current role",
+        "value": "Jr. ML Engineer · @Robotronix"
+      },
+      {
+        "label": "Education",
+        "value": "B.Tech AI & DS, 2026 · 8.57 CGPA"
+      },
+      {
+        "label": "Focus",
+        "value": "AI Backend Engineering"
+      },
+      {
+        "label": "Core stack",
+        "value": "Python · FastAPI · PyTorch"
+      }
+    ]
+  },
+  "socials": {
+    "github": "https://github.com/OshankAgrawal",
+    "linkedin": "https://www.linkedin.com/in/oshankagrawal/",
+    "email": "oshankagrawal@gmail.com",
+    "twitter": ""
+  },
+  "about": {
+    "kicker": "Background",
+    "heading": "About me",
+    "subtitle": "I’m Oshank Agrawal, an AI and Data Science graduate working as a Junior ML Engineer in Indore, India.",
+    "blocks": [
+      {
+        "heading": "From models to applications",
+        "body": "I enjoy taking AI systems from data annotation and model training through usable Python APIs. In LEXIENT that meant transcribing audio with Whisper, summarizing with T5, and serving search over FastAPI and MongoDB."
+      },
+      {
+        "heading": "Where I’m headed",
+        "body": "I’m building toward AI Backend Engineering — designing reliable Python services, relational databases, RAG pipelines, and human-in-the-loop agentic workflows that behave predictably on real inputs."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "category": "Programming languages",
+      "items": "Python · Java · SQL (MySQL)"
+    },
+    {
+      "category": "AI, ML & computer vision",
+      "items": "PyTorch · TensorFlow · YOLOv8 · OpenCV · CVAT · scikit-learn · NumPy · Pandas · NLTK · Image Segmentation · NLP"
+    },
+    {
+      "category": "Generative AI & agents",
+      "items": "LangChain · LangGraph · LangSmith · RAG · FAISS · Embeddings · Hugging Face · Whisper · T5 · Groq API · Gemini API · n8n"
+    },
+    {
+      "category": "Backend & databases",
+      "items": "FastAPI · Flask · Pydantic · REST APIs · PostgreSQL · MongoDB · SQLite"
+    },
+    {
+      "category": "Core CS & data engineering",
+      "items": "Data Structures & Algorithms · OOP · DBMS · Operating Systems · Computer Networks · ETL Pipelines · Agile / Scrum"
+    },
+    {
+      "category": "Tools & visualization",
+      "items": "Git & GitHub · Docker · Postman · Streamlit · Power BI · Tableau · MS Excel · Google Colab · VS Code"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech in Artificial Intelligence and Data Science",
+      "details": [
+        "Samrat Ashok Technological Institute, Vidisha (M.P.) · Affiliated to RGPV Bhopal",
+        "November 2022 – June 2026 · CGPA 8.57"
+      ]
+    },
+    {
+      "degree": "Class XII (Intermediate, PCM)",
+      "details": [
+        "Brij Sthali Academy, Mathura (U.P.) · 2021 · 89%"
+      ]
+    },
+    {
+      "degree": "Class X (Secondary)",
+      "details": [
+        "Brij Sthali Academy, Mathura (U.P.) · 2019 · 89%"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Jr. Machine Learning Engineer",
+      "period": "Robotronix Engineering Tech Pvt. Ltd., Indore · October 2026 – Present",
+      "description": "Working across computer vision and LLM applications — from CVAT dataset annotation and YOLOv8 segmentation fine-tuning to integrating models with FastAPI services and building spatial analysis modules."
+    },
+    {
+      "role": "Agentic AI Intern",
+      "period": "Robotronix Engineering Tech Pvt. Ltd., Indore · June – September 2026",
+      "description": "Built tool-using agent workflows and explored multi-step orchestration with LangGraph and structured routing."
+    },
+    {
+      "role": "GenAI Intern",
+      "period": "Robotronix Engineering Tech Pvt. Ltd., Indore · May – June 2026",
+      "description": "Worked with large language models, embeddings, and retrieval-augmented generation workflows."
+    },
+    {
+      "role": "AI & Machine Learning Intern",
+      "period": "Robotronix Engineering Tech Pvt. Ltd., Indore · January – April 2026",
+      "description": "Built Python applications including a Document Chatbot (RAG), Text-to-SQL Query System, Cron Job Automation, Python Package Deployment on PyPI, and Large File Handling Systems."
+    },
+    {
+      "role": "Machine Learning Intern",
+      "period": "Edunet Foundation · December 2024 – January 2025",
+      "description": "Delivered an SMS Spam Detection prototype exceeding 95% accuracy using TF-IDF feature extraction, Naive Bayes, and Logistic Regression. Focused on explainability, data cleaning, and evaluation with Pandas, NumPy, and scikit-learn."
+    }
+  ],
+  "projects": [
+    {
+      "id": "lexient",
+      "slug": "lexient",
+      "title": "LEXIENT",
+      "category": "Generative AI",
+      "status": "Prototype",
+      "short_description": "AI-powered second brain for summarizing and searching notes, PDFs, audio, and YouTube videos.",
+      "problem": "A lecture, its slides and my notes often live in three different places. I wanted to search and study them together from one workspace.",
+      "contribution": "For my academic major project (Sep 2025 – May 2026), I built a Python pipeline to extract text, transcribe speech with Whisper, and create summaries, questions, and flashcards with T5. I connected the pipeline to modular FastAPI services and MongoDB. Presented the research paper “Lexient: A Sentient AI Brain For Lifelong Learners” at the NCACSIT-2025 National Conference.",
+      "workflow": [
+        "Documents & audio",
+        "Text & transcripts",
+        "T5 summaries",
+        "Keyword search"
+      ],
+      "results": "The search endpoint matches words in saved summaries. If a summary leaves out a term, searching for that term can miss the source.",
+      "next_steps": "I’d compare keyword and semantic search on the same set of questions and review the missed passages.",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "MongoDB",
+        "Whisper",
+        "T5"
+      ],
+      "image": "/static/lexient.svg",
+      "github_url": "https://github.com/OshankAgrawal/Lexient-AI_Powered_Second_Brain",
+      "live_url": "",
+      "featured": true,
+      "review": false
+    },
+    {
+      "id": "ai-real-eye",
+      "slug": "ai-real-eye",
+      "title": "AI REAL EYE",
+      "category": "Computer vision",
+      "status": "Prototype",
+      "short_description": "A convolutional neural network with a Streamlit interface for comparing real and AI-generated images.",
+      "problem": "Generated images can look convincing. I wanted to explore which visual patterns a classifier could learn from real, Stable Diffusion, and Midjourney examples.",
+      "contribution": "For my academic minor project (Jan 2025 – May 2025), I trained a convolutional neural network in TensorFlow with image preprocessing and augmentation, then built a Streamlit interface for uploading and testing individual images.",
+      "workflow": [
+        "Image",
+        "Preprocessing",
+        "CNN inference",
+        "Prediction"
+      ],
+      "results": "The model misclassified 1,573 real images as generated on the recorded test set. A prediction alone can’t establish where an image came from.",
+      "next_steps": "I’d hold out an entire generator during training and measure false positives on compressed photographs.",
+      "tech_stack": [
+        "Python",
+        "TensorFlow",
+        "CNN",
+        "Streamlit"
+      ],
+      "image": "/static/ai-real-eye.svg",
+      "github_url": "https://github.com/OshankAgrawal/Real-vs-AI-Generated-Image-Detection-System",
+      "live_url": "https://real-vs-ai-generated-image-detection-system.streamlit.app/",
+      "featured": true,
+      "review": false
+    },
+    {
+      "id": "machine-monitoring",
+      "slug": "machine-monitoring",
+      "title": "Machine Monitoring",
+      "category": "AI automation",
+      "status": "Prototype",
+      "short_description": "An n8n alert workflow that routes simulated sensor warnings to a human reviewer.",
+      "problem": "Sending every unusual sensor reading straight to an inbox makes urgent messages harder to spot.",
+      "contribution": "I built an n8n workflow that groups recent simulated readings (temperature, pressure, and vibration trends), asks a language model to assess changes, then uses Code and Switch nodes to route normal, warning, and critical outcomes.",
+      "workflow": [
+        "Simulated readings",
+        "LLM analysis",
+        "Condition check",
+        "Review or notify"
+      ],
+      "results": "Normal readings stay quiet. A person reviews warnings before notification, while a critical classification triggers a direct email. All inputs are simulated.",
+      "next_steps": "I’d replay identical sequences to check consistency and add a separate review path for malformed model responses.",
+      "tech_stack": [
+        "n8n",
+        "LLMs",
+        "JavaScript"
+      ],
+      "image": "/static/machine-monitoring.svg",
+      "github_url": "",
+      "live_url": "",
+      "featured": true,
+      "review": false
+    },
+    {
+      "id": "vehicle-damage",
+      "slug": "vehicle-damage",
+      "title": "Vehicle Damage Detection",
+      "category": "Computer vision",
+      "status": "In progress",
+      "short_description": "Finding and grouping potential damage across frames of a vehicle inspection video.",
+      "problem": "One scratch can appear in many frames of an inspection video. Counting every detection separately can overstate the damage.",
+      "contribution": "I tested vehicle images from several angles. The video prototype uses a pretrained YOLO segmentation model and groups detections across frames, keeping the strongest prediction in each group.",
+      "workflow": [
+        "Inspection video",
+        "Sample frames",
+        "Segment damage",
+        "Group detections"
+      ],
+      "results": "Each finding includes a confidence score and a severity estimate based on the size of the detected region. Camera distance affects this estimate, so it needs human review.",
+      "next_steps": "I’d test whether repeated views of the same scratch produce duplicate findings under different lighting.",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "YOLO",
+        "OpenCV"
+      ],
+      "image": "/static/vehicle-damage.svg",
+      "github_url": "https://github.com/OshankAgrawal/AI-Car-Inspection",
+      "live_url": "",
+      "featured": true,
+      "review": false
+    },
+    {
+      "id": "document-chatbot",
+      "slug": "document-chatbot",
+      "title": "Document Chatbot (RAG)",
+      "category": "Generative AI",
+      "status": "Completed",
+      "short_description": "A retrieval-augmented chatbot for asking natural-language questions over uploaded personal documents.",
+      "problem": "Long documents are slow to scan manually, and pasting entire files into prompts doesn’t scale cleanly.",
+      "contribution": "I built a personal RAG application (Feb 2026) that extracts text, chunks documents, creates embeddings stored in FAISS, retrieves relevant passages via semantic search, and answers questions with Google Gemini through a Streamlit interface.",
+      "workflow": [
+        "Upload PDF/text",
+        "Chunk & embed",
+        "FAISS retrieval",
+        "Gemini answer"
+      ],
+      "results": "Answers stay grounded in retrieved document chunks rather than requiring the full file in context. Response quality still depends on chunk size and document clarity.",
+      "next_steps": "I’d add page-level citations and test retrieval recall across multi-document queries.",
+      "tech_stack": [
+        "Python",
+        "LangChain",
+        "FAISS",
+        "Gemini API",
+        "Streamlit"
+      ],
+      "image": "/static/document-chatbot.svg",
+      "github_url": "https://github.com/OshankAgrawal/Document-chatbot",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "ai-sql-agent",
+      "slug": "ai-sql-agent",
+      "title": "AI SQL Query Agent",
+      "category": "Agentic AI",
+      "status": "Completed",
+      "short_description": "A LangChain SQL agent that translates natural-language questions into schema-aware SQLite queries.",
+      "problem": "Non-technical users often need answers from relational databases without writing SQL queries by hand.",
+      "contribution": "I built an AI SQL agent (Mar 2026) using LangChain and Groq API with schema-aware query generation, structured output parsing via Pydantic, SQLite execution, and LangSmith tracing for monitoring and debugging agent steps.",
+      "workflow": [
+        "Natural question",
+        "Schema lookup",
+        "SQL generation",
+        "Trace & answer"
+      ],
+      "results": "Structured parsing and LangSmith tracing make query errors easier to inspect. Production deployments still require read-only database roles and strict query guardrails.",
+      "next_steps": "I’d add PostgreSQL read-only support and automated evaluation across ambiguous multi-table questions.",
+      "tech_stack": [
+        "Python",
+        "LangChain",
+        "Groq API",
+        "SQLite",
+        "Pydantic",
+        "LangSmith"
+      ],
+      "image": "/static/ai-sql-agent.svg",
+      "github_url": "https://github.com/OshankAgrawal/Text-to-SQL-Query",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "health-monitoring",
+      "slug": "health-monitoring",
+      "title": "Health Monitoring & Analysis",
+      "category": "Data analysis",
+      "status": "Completed",
+      "short_description": "Exploratory data analysis of patient health indicators including BMI, blood pressure, and glucose levels.",
+      "problem": "Raw healthcare datasets contain missing values and skewed distributions that make spotting preventive trends difficult.",
+      "contribution": "I cleaned, transformed, and visualized patient health records in Python to analyze correlations and highlight anomalies across BMI, blood pressure, and glucose readings.",
+      "workflow": [
+        "Raw records",
+        "Clean & transform",
+        "Visual EDA",
+        "Summary report"
+      ],
+      "results": "Produced clear charts and summary statistics exploring preventive health patterns. Intended strictly as an educational analysis, not medical diagnosis.",
+      "next_steps": "I’d add interactive filtering and compare anomaly thresholds across age cohorts.",
+      "tech_stack": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Jupyter"
+      ],
+      "image": "/static/health-monitoring.svg",
+      "github_url": "https://github.com/OshankAgrawal/Data-Analysis-Project/blob/main/Health_Monitoring_%26_Analysis.ipynb",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "netflix-dashboard",
+      "slug": "netflix-dashboard",
+      "title": "Netflix Content Dashboard",
+      "category": "Data visualization",
+      "status": "Completed",
+      "short_description": "An interactive Tableau dashboard exploring Netflix titles across genres, countries, ratings, and release years.",
+      "problem": "Comparing catalog trends across thousands of titles is difficult inside raw spreadsheet rows.",
+      "contribution": "I built KPI metrics, dynamic filters, and visual reports in Tableau to uncover distribution trends across genres, release years, content ratings, and countries.",
+      "workflow": [
+        "Catalog CSV",
+        "Excel prep",
+        "KPI & filters",
+        "Tableau dashboard"
+      ],
+      "results": "Enables interactive exploration of how content types and genres evolved over time.",
+      "next_steps": "I’d add a refresh pipeline and compare regional catalog growth normalized by year.",
+      "tech_stack": [
+        "Tableau",
+        "MS Excel",
+        "Data Visualization"
+      ],
+      "image": "/static/netflix-dashboard.svg",
+      "github_url": "",
+      "live_url": "https://public.tableau.com/app/profile/oshank.agrawal/viz/NetflixDashboard_17361073844590/Dashboard1",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "attendance-system",
+      "slug": "attendance-system",
+      "title": "Attendance Management System",
+      "category": "Computer vision",
+      "status": "Completed",
+      "short_description": "AI-powered biometric attendance system using face recognition, liveness detection, challenge verification, and Flask.",
+      "problem": "Manual attendance tracking is slow and easy to spoof, while basic face-only matchers can be fooled by static photos.",
+      "contribution": "I built a biometric attendance system combining face recognition with liveness detection and challenge verification, served through a Flask web application.",
+      "workflow": [
+        "Camera feed",
+        "Liveness check",
+        "Face match",
+        "Log attendance"
+      ],
+      "results": "Adds anti-spoofing challenge verification before recording an entry. Real-world lighting and camera quality still influence recognition consistency.",
+      "next_steps": "I’d benchmark false-accept rates across varied lighting conditions and add encrypted template storage.",
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "Face Recognition",
+        "Liveness Detection",
+        "OpenCV"
+      ],
+      "image": "/static/attendance-system.svg",
+      "github_url": "https://github.com/OshankAgrawal/Attendance-Management-System",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "sms-spam-detection",
+      "slug": "sms-spam-detection",
+      "title": "SMS Spam Detection",
+      "category": "NLP & ML",
+      "status": "Completed",
+      "short_description": "End-to-end machine learning classifier for detecting spam messages with a real-time Streamlit web app.",
+      "problem": "Unwanted promotional and phishing SMS messages clutter inboxes and pose security risks to users.",
+      "contribution": "Built during my Edunet Foundation internship (Dec 2024 – Jan 2025), I preprocessed text data, extracted TF-IDF features, trained explainable Naive Bayes and Logistic Regression classifiers, and deployed a Streamlit app for live testing.",
+      "workflow": [
+        "SMS text",
+        "TF-IDF features",
+        "ML classifier",
+        "Spam / ham"
+      ],
+      "results": "Delivered a working prototype exceeding 95% accuracy on the evaluation dataset while prioritizing explainable classical models.",
+      "next_steps": "I’d evaluate drift on newer multilingual and code-mixed spam messages.",
+      "tech_stack": [
+        "Python",
+        "scikit-learn",
+        "TF-IDF",
+        "NLP",
+        "Streamlit"
+      ],
+      "image": "/static/sms-spam-detection.svg",
+      "github_url": "https://github.com/OshankAgrawal/SMS-SPAM-Detection-Model",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "wanderlust",
+      "slug": "wanderlust",
+      "title": "Wanderlust",
+      "category": "Full-stack web",
+      "status": "Completed",
+      "short_description": "Full-stack web application with authentication, cloud image uploads, MongoDB modeling, and modular EJS views.",
+      "problem": "Building a multi-user listing platform requires reliable auth sessions, schema validation, and persistent media storage.",
+      "contribution": "I developed a modular full-stack web app using Express, Mongoose/MongoDB, Passport.js authentication, Express sessions, Joi request validation, Cloudinary image storage, reusable EJS templates, and flash messages.",
+      "workflow": [
+        "Client request",
+        "Joi & Passport",
+        "MongoDB / Cloudinary",
+        "EJS response"
+      ],
+      "results": "Separates routing, validation, models, and views into a maintainable full-stack structure with cloud-backed media storage.",
+      "next_steps": "I’d add automated integration tests and role-based moderation tooling.",
+      "tech_stack": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "EJS",
+        "Passport.js",
+        "Cloudinary"
+      ],
+      "image": "/static/wanderlust.svg",
+      "github_url": "https://github.com/OshankAgrawal/Wanderlust",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "word-guessing-game",
+      "slug": "word-guessing-game",
+      "title": "4-Letter Word Guessing Game",
+      "category": "Interactive app",
+      "status": "Completed",
+      "short_description": "A Streamlit-based 4-letter English word guessing game with hints, score tracking, and a dynamic guess grid.",
+      "problem": "I wanted a fun, lightweight Python project to practice state management and interactive UI updates.",
+      "contribution": "I built a 4-letter word guessing game in Streamlit featuring hint generation, score tracking, and a dynamic guess grid that updates each round.",
+      "workflow": [
+        "Start round",
+        "Submit guess",
+        "Check letters",
+        "Score & hints"
+      ],
+      "results": "Runs cleanly in the browser as a stateful Streamlit mini-app demonstrating interactive Python UI patterns.",
+      "next_steps": "I’d add difficulty tiers and a shareable end-of-game summary.",
+      "tech_stack": [
+        "Python",
+        "Streamlit"
+      ],
+      "image": "/static/word-guessing-game.svg",
+      "github_url": "https://github.com/OshankAgrawal/4-Letter-Word-Guessing-Game",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "simon-says-game",
+      "slug": "simon-says-game",
+      "title": "Simon Says Game",
+      "category": "Interactive web",
+      "status": "Completed",
+      "short_description": "A browser-based Simon Says memory game built with HTML, CSS, and JavaScript with high-score tracking.",
+      "problem": "Classic pattern-memory games are a great way to sharpen DOM manipulation, event sequencing, and game state logic.",
+      "contribution": "I implemented the four-pad Simon Says game in vanilla HTML, CSS, and JavaScript with sequence generation, visual feedback, and high-score tracking.",
+      "workflow": [
+        "Generate pattern",
+        "Play sequence",
+        "Verify input",
+        "Track high score"
+      ],
+      "results": "Runs directly in any browser with zero dependencies or build steps.",
+      "next_steps": "I’d add optional audio tones and touch-first animations for mobile players.",
+      "tech_stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "/static/simon-says-game.svg",
+      "github_url": "https://github.com/OshankAgrawal/simon-says-game",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    },
+    {
+      "id": "astra",
+      "slug": "astra",
+      "title": "ASTRA",
+      "category": "Computer vision",
+      "status": "Prototype",
+      "short_description": "YOLOv8 image segmentation and visual shot-pattern scoring analysis.",
+      "problem": "Small details in a target photograph are hard to separate from the surrounding scoring regions under varying lighting.",
+      "contribution": "I annotated training images in CVAT, fine-tuned a YOLOv8 segmentation model, and wrote analysis code to compute spatial patterns including mean point of impact, group dispersion, and shooter bias.",
+      "workflow": [
+        "Image",
+        "Segmentation",
+        "Geometry",
+        "Summary"
+      ],
+      "results": "The analysis combines region masks with spatial measurements. Detailed evaluation images are excluded pending disclosure review.",
+      "next_steps": "I’d evaluate performance separately across lighting and image quality conditions.",
+      "tech_stack": [
+        "Python",
+        "YOLOv8",
+        "CVAT"
+      ],
+      "image": "/static/astra.svg",
+      "github_url": "",
+      "live_url": "",
+      "featured": false,
+      "review": true
+    },
+    {
+      "id": "bill-extraction",
+      "slug": "bill-extraction",
+      "title": "Bill Extraction",
+      "category": "AI automation",
+      "status": "Prototype",
+      "short_description": "Turning invoice scans into structured records using OCR, Groq Llama 3.3, and validation checks.",
+      "problem": "Copying invoice details by hand takes time and can introduce transcription errors.",
+      "contribution": "I worked on connecting Google Drive, OCR.Space, and Llama 3.3 via Groq inside an n8n workflow with validation checks before routing records to Google Sheets.",
+      "workflow": [
+        "Document",
+        "OCR",
+        "Field extraction",
+        "Validation"
+      ],
+      "results": "The workflow produces structured fields for a spreadsheet. A legible scan still needs validation because OCR can confuse similar digits.",
+      "next_steps": "I’d measure errors by field and route ambiguous values to a reviewer.",
+      "tech_stack": [
+        "OCR.Space",
+        "n8n",
+        "Groq",
+        "Llama 3.3",
+        "Google Sheets"
+      ],
+      "image": "/static/bill-extraction.svg",
+      "github_url": "",
+      "live_url": "",
+      "featured": false,
+      "review": false
+    }
+  ],
+  "image_evaluation": {
+    "training": 24404,
+    "validation": 10400,
+    "correct": 5974,
+    "total": 9200,
+    "revision": "ddc81d10"
+  },
+  "achievements": [
+    {
+      "title": "NCACSIT-2025 Research Paper",
+      "description": "Presented “Lexient: A Sentient AI Brain For Lifelong Learners” at the NCACSIT-2025 National Conference.",
+      "links": [
+        {
+          "label": "Research Paper",
+          "url": "https://drive.google.com/file/d/1K7Fqbl-Xim83YgrJk_ajBrHwjq6n0wJu/view?usp=drive_link"
+        },
+        {
+          "label": "Conference Certificate",
+          "url": "https://drive.google.com/file/d/1awXXX3WdbGNzQ3UKeGQ26aUfY4nnAGLV/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "title": "1st Rank in Branch (2 Years)",
+      "description": "Secured 1st rank in the AI & Data Science branch during both first and second year at SATI Vidisha.",
+      "links": [
+        {
+          "label": "1st Year",
+          "url": "https://drive.google.com/file/d/1OgM8UcZO1qgjAzWzhqqY5H-_2jjGMHOu/view?usp=drive_link"
+        },
+        {
+          "label": "2nd Year",
+          "url": "https://drive.google.com/file/d/1W27tNzAO_8v7fcsEYceV0UI1uXRJ5jec/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "title": "3rd Rank · Code Mantra",
+      "description": "Placed 3rd in the Code Mantra coding competition at Technovision in both 2024 and 2025.",
+      "links": [
+        {
+          "label": "2024",
+          "url": "https://drive.google.com/file/d/1byYnUaMy-qH-YHgAIHDMgX-mMvwM-ref/view?usp=drive_link"
+        },
+        {
+          "label": "2025",
+          "url": "https://drive.google.com/file/d/1x7HEs-KyP7V7iMwPEL2aqJymxd6ndYfR/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "title": "600+ DSA Problems Solved",
+      "description": "Solved 600+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, HackerRank, and CodeStudio.",
+      "links": [
+        {
+          "label": "View Codolio",
+          "url": "https://codolio.com/profile/oshankagrawal"
+        }
+      ]
+    },
+    {
+      "title": "SMS Spam Detection (>95% Accuracy)",
+      "description": "Delivered an end-to-end NLP classification pipeline during the Edunet Foundation internship.",
+      "links": []
+    },
+    {
+      "title": "B.Tech CGPA 8.57",
+      "description": "Graduated in Artificial Intelligence and Data Science from Samrat Ashok Technological Institute.",
+      "links": []
+    }
+  ],
+  "coding_profiles": [
+    {
+      "platform": "Codolio",
+      "handle": "oshankagrawal",
+      "url": "https://codolio.com/profile/oshankagrawal"
+    },
+    {
+      "platform": "LeetCode",
+      "handle": "oshankagrawal",
+      "url": "https://leetcode.com/u/oshankagrawal/"
+    },
+    {
+      "platform": "GeeksforGeeks",
+      "handle": "oshankahgtx",
+      "url": "https://www.geeksforgeeks.org/user/oshankahgtx/"
+    },
+    {
+      "platform": "HackerRank",
+      "handle": "oshankagrawal",
+      "url": "https://www.hackerrank.com/profile/oshankagrawal"
+    },
+    {
+      "platform": "CodeStudio",
+      "handle": "oshankagrawal",
+      "url": "https://www.naukri.com/code360/profile/oshankagrawal"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Python for Data Science",
+      "issuer": "NPTEL · 2025",
+      "url": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S33880023201333995.pdf"
+    },
+    {
+      "title": "Introduction to Machine Learning",
+      "issuer": "NPTEL · 2025",
+      "url": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs46/Course/NPTEL25CS46S34280118204389684.pdf"
+    },
+    {
+      "title": "Generative AI and ChatGPT",
+      "issuer": "GeeksforGeeks · 2026",
+      "url": "https://media.geeksforgeeks.org/courses/certificates/664f26144f612ad45fea1d2a21f38df9.pdf"
+    },
+    {
+      "title": "Introduction to Data Science",
+      "issuer": "Cisco Networking Academy · 2024",
+      "url": "https://www.credly.com/badges/d38961df-147e-42fc-ba02-09e06ef8d087/print"
+    },
+    {
+      "title": "Data Science",
+      "issuer": "IBM SkillBuild · 2024",
+      "url": "https://www.credly.com/badges/8136959b-c752-4cce-99fa-7021239096c8/print"
+    },
+    {
+      "title": "Introduction to Data Science",
+      "issuer": "Infosys Springboard · 2024",
+      "url": "https://drive.google.com/file/d/1L4y0vH7unbpfdu9eH2TJerXBynreE96i/view?usp=sharing"
+    },
+    {
+      "title": "Introduction to Artificial Intelligence",
+      "issuer": "Infosys Springboard · 2024",
+      "url": "https://drive.google.com/file/d/1P1QYN5oqhuQF_EnNpvcnzgwalE816Ll_/view?usp=drive_link"
+    },
+    {
+      "title": "Introduction to Deep Learning",
+      "issuer": "Infosys Springboard · 2024",
+      "url": "https://drive.google.com/file/d/1BzL-9i8xLNP226l8a3Zu6s5cYaXZe2VE/view?usp=drive_link"
+    },
+    {
+      "title": "Introduction to Natural Language Processing",
+      "issuer": "Infosys Springboard · 2024",
+      "url": "https://drive.google.com/file/d/1TyKcMoVUbLfiObxwjNS6_8Nz3tNl4kcx/view?usp=drive_link"
+    },
+    {
+      "title": "5-Day AI Agents Intensive Course with Google",
+      "issuer": "Google · AI Agents",
+      "url": ""
+    },
+    {
+      "title": "Introduction to Generative AI",
+      "issuer": "Generative AI",
+      "url": ""
+    },
+    {
+      "title": "Introduction to Generative AI Concepts",
+      "issuer": "Generative AI Foundations",
+      "url": ""
+    }
+  ],
+  "learning_resources": [
+    {
+      "title": "Python Tutorial",
+      "kind": "Tutorial series",
+      "description": "Structured Python learning notes, examples, and beginner-to-intermediate code tutorials.",
+      "url": "https://github.com/OshankAgrawal/Python-Tutorial"
+    },
+    {
+      "title": "LangGraph Practice",
+      "kind": "Daily build-in-public",
+      "description": "Hands-on implementations of Sequential, Parallel, Conditional, Iterative workflows, HITL, Subgraphs, and Multi-Agent AI.",
+      "url": "https://github.com/OshankAgrawal/LangGraph"
+    },
+    {
+      "title": "DSA & LeetCode Solutions",
+      "kind": "Problem solving",
+      "description": "Curated solutions across arrays, trees, graphs, and dynamic programming from daily practice (plus Java DSA notes).",
+      "url": "https://github.com/OshankAgrawal/LeetCode-Questions"
+    },
+    {
+      "title": "Machine Learning Lab",
+      "kind": "Algorithms from scratch",
+      "description": "Implementations of Find-S, Candidate Elimination, regression, classification, clustering, and deep learning examples.",
+      "url": "https://github.com/OshankAgrawal/Machine-Learning"
+    },
+    {
+      "title": "Java Programming Practice",
+      "kind": "Language fundamentals",
+      "description": "Core Java exercises and practice programs uploaded during my programming journey.",
+      "url": "https://github.com/OshankAgrawal/Learning-JAVA-Programming"
+    },
+    {
+      "title": "Operating System Algorithms",
+      "kind": "CS fundamentals",
+      "description": "Implementations of classic operating system scheduling and resource-management algorithms.",
+      "url": "https://github.com/OshankAgrawal/Operaing-System-Algorithms"
+    }
+  ],
+  "currently_exploring": "LangGraph, Model Context Protocol (MCP), and retrieval quality evaluation.",
+  "contact": {
+    "kicker": "Get in Touch",
+    "heading": "Contact Me",
+    "description": "Have an AI/ML role, Python backend project, or technical question in mind? Send me a message below."
+  },
+  "footer": {
+    "copyright": "© 2026 Oshank Agrawal · Indore, India"
+  }
+}

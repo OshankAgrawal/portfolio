@@ -28,7 +28,7 @@ def rewrite_links(html: str, base_path: str, form_endpoint: str = "") -> str:
                 return match.group(0)
             return f'{attr}="{base_path}{path}"'
 
-        html = re.sub(r'\b(href|src|action)="(/[^/][^"]*)"', _repl, html)
+        html = re.sub(r'\b(href|src|action|data-image)="(/[^/][^"]*)"', _repl, html)
         html = re.sub(r'\b(href|src)="(/(?:#[^"]*)?)"', _repl, html)
         html = html.replace(
             "mImg.src = `/static/",
@@ -56,8 +56,11 @@ def build(
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Copy static assets
+    # Copy static assets & root data.json
     shutil.copytree(STATIC_SRC, out_dir / "static")
+    data_json_src = ROOT / "data.json"
+    if data_json_src.is_file():
+        shutil.copy2(data_json_src, out_dir / "data.json")
 
     # Patch JS asset prefix for modal image loading when using a repo subpath
     if base_path:

@@ -63,9 +63,10 @@ if (modal && typeof modal.showModal === 'function') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
       event.preventDefault()
       lastTrigger = card
-      const { slug, title, category, status, summary, problem, stack, repo, demo } = card.dataset
+      const { slug, title, category, status, summary, problem, stack, repo, demo, image } = card.dataset
+      const basePath = document.body.dataset.basePath || ''
       mMeta.textContent = `${category} · ${status}`
-      mImg.src = `/static/${slug}.svg`
+      mImg.src = image || `${basePath}/static/${slug}.svg`
       mImg.alt = `${title} architecture preview`
       mTitle.textContent = title
       mSummary.textContent = summary

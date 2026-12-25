@@ -9,8 +9,6 @@ from ..core import ROOT, settings
 
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=ROOT / "templates")
-visible = [p for p in content.projects if not (settings.production and p.review)]
-featured = visible[:4]
 resume_pdf = ROOT.parent / ".local" / "approved-resume.pdf"
 
 
@@ -21,6 +19,15 @@ def asset_version(filename: str) -> str:
 
 templates.env.globals["css_v"] = asset_version("site.css")
 templates.env.globals["js_v"] = asset_version("site.js")
+
+
+def get_visible_projects() -> list[content.Project]:
+    return [p for p in content.projects if not (settings.production and p.review)]
+
+
+def get_featured_projects(visible: list[content.Project]) -> list[content.Project]:
+    marked = [p for p in visible if p.featured]
+    return (marked if marked else visible)[:4]
 
 
 def resume_ready() -> bool:
@@ -35,13 +42,16 @@ def resume_ready() -> bool:
 
 
 def base_context(key: str, title: str, description: str) -> dict[str, object]:
+    if not settings.production:
+        content.reload_content()
+    visible = get_visible_projects()
     return dict(
         key=key,
         title=title,
         description=description,
         profile=content,
         projects=visible,
-        featured=featured,
+        featured=get_featured_projects(visible),
         retention_days=settings.retention_days,
         downloadable=resume_ready(),
     )
@@ -61,26 +71,21 @@ def download() -> FileResponse:
 
 @router.get("/")
 def home(request: Request) -> Response:
-    return templates.TemplateResponse(
-        request=request,
-        name="home.html",
-        context=base_context("", "AI / ML Engineer", content.descriptions[""]),
-    )
+    ctx = base_context("", content.profile_data.get("headline", "AI / ML Engineer"), content.descriptions[""])
+    return templates.TemplateResponse(request=request, name="home.html", context=ctx)
 
 
 @router.get("/projects")
 def projects_index(request: Request) -> Response:
-    return templates.TemplateResponse(
-        request=request,
-        name="projects.html",
-        context=base_context(
-            "projects", "All Projects", content.descriptions["projects"]
-        ),
-    )
+    ctx = base_context("projects", "All Projects", content.descriptions["projects"])
+    return templates.TemplateResponse(request=request, name="projects.html", context=ctx)
 
 
 @router.get("/projects/{slug}")
 def detail(request: Request, slug: str) -> Response:
+    if not settings.production:
+        content.reload_content()
+    visible = get_visible_projects()
     for idx, project in enumerate(visible):
         if project.slug == slug:
             prev_project = visible[idx - 1] if len(visible) > 1 else None

@@ -1,6 +1,8 @@
 Data-Source/
 .env
 .venv/
+local_admin/
+data.backup.json
 docs/
 dist/
 .local/

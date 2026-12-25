@@ -5,10 +5,9 @@
     <div class="field" aria-hidden="true"><canvas></canvas></div>
     <div class="hero-layout">
       <div class="intro">
-        <p class="kicker">AI / ML Engineer · Indore, India</p>
-        <h1>Oshank Agrawal<span>.</span></h1>
-        <p class="hero-sub">I build practical AI applications combining computer vision, generative AI, and Python
-          backend systems.</p>
+        <p class="kicker">{{profile.profile_data.availability_badge}}</p>
+        <h1>{{profile.profile_data.full_name}}<span>.</span></h1>
+        <p class="hero-sub">{{profile.profile_data.tagline}}</p>
         <div class="actions">
           <a class="btn primary" href="#projects">View projects {{icon('arrow')}}</a>
           <a class="btn outline" href="#contact">{{icon('mail')}} Get in touch</a>
@@ -16,29 +15,19 @@
         {{socials()}}
       </div>
       <figure class="portrait">
-        <img src="/static/profile.jpg" alt="Portrait of Oshank Agrawal" width="320" height="320">
+        <img src="{{profile.profile_data.portrait_image}}" alt="{{profile.profile_data.portrait_alt}}" width="320" height="320">
       </figure>
     </div>
     <button class="motion" aria-label="Pause animation" hidden>Ⅱ</button>
   </section>
 
   <dl class="facts" aria-label="Key highlights">
+    {% for fact in profile.profile_data.facts %}
     <div>
-      <dt>Current role</dt>
-      <dd>Jr. ML Engineer · @Robotronix</dd>
+      <dt>{{fact.label}}</dt>
+      <dd>{{fact.value}}</dd>
     </div>
-    <div>
-      <dt>Education</dt>
-      <dd>B.Tech AI &amp; DS, 2026 · 8.57 CGPA</dd>
-    </div>
-    <div>
-      <dt>Focus</dt>
-      <dd>AI Backend Engineering</dd>
-    </div>
-    <div>
-      <dt>Core stack</dt>
-      <dd>Python · FastAPI · PyTorch</dd>
-    </div>
+    {% endfor %}
   </dl>
 
   <section id="about" class="section scroll-section" aria-labelledby="about-heading">
@@ -177,8 +166,7 @@
       </article>
       {% endfor %}
     </div>
-    <p class="learning-inline"><strong>Currently exploring:</strong> LangGraph, Model Context Protocol (MCP), and
-      retrieval quality evaluation.</p>
+    <p class="learning-inline"><strong>Currently exploring:</strong> {{profile.currently_exploring}}</p>
   </section>
 
   <section id="learning" class="section scroll-section" aria-labelledby="learning-heading">
@@ -208,9 +196,9 @@
   <section id="contact" class="section scroll-section" aria-labelledby="contact-heading">
     <div class="contact-layout">
       <div class="contact-intro">
-        <p class="kicker">Get in Touch</p>
-        <h2 id="contact-heading">Contact Me</h2>
-        <p>Have an AI/ML role, Python backend project, or technical question in mind? Send me a message below.</p>
+        <p class="kicker">{{profile.contact_data.kicker}}</p>
+        <h2 id="contact-heading">{{profile.contact_data.heading}}</h2>
+        <p>{{profile.contact_data.description}}</p>
         {% if downloadable %}
         <div class="actions">
           <a class="btn outline" href="/resume/download" download>{{icon('file')}} Download Resume PDF</a>

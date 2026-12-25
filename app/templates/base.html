@@ -31,9 +31,10 @@
 {% macro project_card(p, heading_tag='h3') -%}
 <a class="project-card" href="/projects/{{p.slug}}" data-project-preview data-slug="{{p.slug}}" data-title="{{p.title}}"
   data-category="{{p.category}}" data-status="{{'Local draft' if p.review else p.status}}" data-summary="{{p.summary}}"
-  data-problem="{{p.problem}}" data-stack="{{p.stack|join('|')}}" data-repo="{{p.repo}}" data-demo="{{p.demo}}">
+  data-problem="{{p.problem}}" data-stack="{{p.stack|join('|')}}" data-repo="{{p.repo}}" data-demo="{{p.demo}}"
+  data-image="{{p.image}}">
   <div class="thumb">
-    <img src="/static/{{p.slug}}.svg" alt="" width="420" height="190">
+    <img src="{{p.image}}" alt="" width="420" height="190">
   </div>
   <div class="meta-line"><span>{{p.category}}</span><span>·</span><span>{{'Local draft' if p.review else
       p.status}}</span></div>
@@ -49,7 +50,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{title}} · Oshank Agrawal</title>
+  <title>{{title}} · {{profile.profile_data.full_name}}</title>
   <meta name="description" content="{{description}}">
   <link rel="icon" href="/static/mark.svg">
   <link rel="stylesheet" href="/static/site.css?v={{css_v}}">
@@ -60,7 +61,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="/#hero"><img width="24" height="26" src="/static/mark.svg" alt="">Oshank Agrawal</a>
+      <a class="brand" href="/#hero"><img width="24" height="26" src="/static/mark.svg" alt="">{{profile.profile_data.brand_name}}</a>
       <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{icon('menu')}}</button>
       <nav id="nav" aria-label="Main">
         <a href="/#hero" data-section="hero" {% if not key %}aria-current="location" {% endif %}>Home</a>
@@ -81,7 +82,7 @@
   </header>
   <main id="main">{% block main %}{% endblock %}</main>
   <footer class="site-footer">
-    <div class="wrap footer-inner"><span>© 2026 Oshank Agrawal · Indore, India</span>{{socials()}}</div>
+    <div class="wrap footer-inner"><span>{{profile.footer_data.copyright}}</span>{{socials()}}</div>
   </footer>
   {% block modals %}{% endblock %}
 </body>
