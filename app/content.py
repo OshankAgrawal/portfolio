@@ -233,8 +233,7 @@ projects = [
         "I worked on connecting Google Drive, OCR.Space, and Llama 3.3 via Groq inside an n8n workflow with validation checks before routing records to Google Sheets.",
         ["Document", "OCR", "Field extraction", "Validation"],
         "The workflow produces structured fields for a spreadsheet. A legible scan still needs validation because OCR can confuse similar digits.",
-        "I’d measure errors by field and route ambiguous values to a reviewer.",
-        review=True,
+        "I’d measure errors by field and route ambiguous values to a reviewer."
     ),
 ]
 

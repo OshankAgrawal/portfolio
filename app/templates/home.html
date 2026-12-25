@@ -7,7 +7,8 @@
       <div class="intro">
         <p class="kicker">AI / ML Engineer · Indore, India</p>
         <h1>Oshank Agrawal<span>.</span></h1>
-        <p class="hero-sub">I build practical AI applications combining computer vision, generative AI, and Python backend systems.</p>
+        <p class="hero-sub">I build practical AI applications combining computer vision, generative AI, and Python
+          backend systems.</p>
         <div class="actions">
           <a class="btn primary" href="#projects">View projects {{icon('arrow')}}</a>
           <a class="btn outline" href="#contact">{{icon('mail')}} Get in touch</a>
@@ -22,10 +23,22 @@
   </section>
 
   <dl class="facts" aria-label="Key highlights">
-    <div><dt>Current role</dt><dd>Jr. ML Engineer · Robotronix</dd></div>
-    <div><dt>Education</dt><dd>B.Tech AI &amp; DS, 2026 · 8.57 CGPA</dd></div>
-    <div><dt>Focus</dt><dd>AI Backend Engineering</dd></div>
-    <div><dt>Core stack</dt><dd>Python · FastAPI · PyTorch</dd></div>
+    <div>
+      <dt>Current role</dt>
+      <dd>Jr. ML Engineer · @Robotronix</dd>
+    </div>
+    <div>
+      <dt>Education</dt>
+      <dd>B.Tech AI &amp; DS, 2026 · 8.57 CGPA</dd>
+    </div>
+    <div>
+      <dt>Focus</dt>
+      <dd>AI Backend Engineering</dd>
+    </div>
+    <div>
+      <dt>Core stack</dt>
+      <dd>Python · FastAPI · PyTorch</dd>
+    </div>
   </dl>
 
   <section id="about" class="section scroll-section" aria-labelledby="about-heading">
@@ -104,7 +117,7 @@
     </div>
     <div class="project-grid two-col">
       {% for p in featured %}
-        {{project_card(p, 'h3')}}
+      {{project_card(p, 'h3')}}
       {% endfor %}
     </div>
     <div class="section-action">
@@ -137,7 +150,8 @@
     <div class="coding-profiles" aria-label="Coding profiles">
       <span class="profiles-label">Coding profiles:</span>
       {% for label, handle, url in profile.coding_profiles %}
-      <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">{{label}} ({{handle}}) {{icon('out')}}</a>
+      <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">{{label}} ({{handle}})
+        {{icon('out')}}</a>
       {% endfor %}
     </div>
   </section>
@@ -157,12 +171,14 @@
           <p class="entry-meta">{{issuer}}</p>
         </div>
         {% if cert_url %}
-        <a class="text-link cert-link" href="{{cert_url}}" target="_blank" rel="noopener noreferrer">Certificate {{icon('out')}}</a>
+        <a class="text-link cert-link" href="{{cert_url}}" target="_blank" rel="noopener noreferrer">Certificate
+          {{icon('out')}}</a>
         {% endif %}
       </article>
       {% endfor %}
     </div>
-    <p class="learning-inline"><strong>Currently exploring:</strong> LangGraph, Model Context Protocol (MCP), and retrieval quality evaluation.</p>
+    <p class="learning-inline"><strong>Currently exploring:</strong> LangGraph, Model Context Protocol (MCP), and
+      retrieval quality evaluation.</p>
   </section>
 
   <section id="learning" class="section scroll-section" aria-labelledby="learning-heading">
@@ -171,7 +187,8 @@
         <p class="kicker">Open Resources &amp; Content</p>
         <h2 id="learning-heading">Learning &amp; Tutorials</h2>
       </div>
-      <a class="text-link" href="{{profile.github}}" target="_blank" rel="noopener noreferrer">GitHub Profile {{icon('out')}}</a>
+      <a class="text-link" href="{{profile.github}}" target="_blank" rel="noopener noreferrer">GitHub Profile
+        {{icon('out')}}</a>
     </div>
     <div class="cards-three">
       {% for name, kind, desc, url in profile.learning_resources %}
@@ -180,7 +197,8 @@
         <h3>{{name}}</h3>
         <p>{{desc}}</p>
         <div class="link-row">
-          <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">Open repository {{icon('out')}}</a>
+          <a class="text-link" href="{{url}}" target="_blank" rel="noopener noreferrer">Open repository
+            {{icon('out')}}</a>
         </div>
       </article>
       {% endfor %}

@@ -32,7 +32,8 @@
       <figure class="evaluation">
         <figcaption>Recorded CNN evaluation · {{run.revision}}</figcaption>
         <strong>{{'%.2f'|format(100 * run.correct / run.total)}}% test accuracy</strong>
-        <p>{{'{:,}'.format(run.correct)}} correct predictions out of {{'{:,}'.format(run.total)}} images, split evenly between real and generated images.</p>
+        <p>{{'{:,}'.format(run.correct)}} correct predictions out of {{'{:,}'.format(run.total)}} images, split evenly
+          between real and generated images.</p>
         <p>Training set: {{'{:,}'.format(run.training)}} · Validation set: {{'{:,}'.format(run.validation)}}</p>
       </figure>
       {% endif %}
@@ -44,7 +45,8 @@
     {% if project.repo or project.demo %}
     <div class="actions">
       {% if project.demo %}<a class="btn primary" href="{{project.demo}}">Live Demo {{icon('out')}}</a>{% endif %}
-      {% if project.repo %}<a class="btn {{'outline' if project.demo else 'primary'}}" href="{{project.repo}}">{{icon('github')}} View on GitHub {{icon('out')}}</a>{% endif %}
+      {% if project.repo %}<a class="btn {{'outline' if project.demo else 'primary'}}"
+        href="{{project.repo}}">{{icon('github')}} View on GitHub {{icon('out')}}</a>{% endif %}
     </div>
     {% endif %}
   </article>
