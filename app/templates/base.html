@@ -61,19 +61,26 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="/#hero"><img width="24" height="26" src="/static/mark.svg" alt="">{{profile.profile_data.brand_name}}</a>
+      <a class="brand" href="/#hero"><img width="24" height="26" src="/static/mark.svg"
+          alt="">{{profile.profile_data.brand_name}}</a>
       <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">{{icon('menu')}}</button>
       <nav id="nav" aria-label="Main">
+        {% set hidden = profile.hidden_sections %}
         <a href="/#hero" data-section="hero" {% if not key %}aria-current="location" {% endif %}>Home</a>
-        <a href="/#about" data-section="about">About</a>
-        <a href="/#skills" data-section="skills">Skills</a>
-        <a href="/#experience" data-section="experience">Experience</a>
-        <a href="/#projects" data-section="projects" {% if key in ['projects','project'] %}aria-current="page" {% endif
-          %}>Projects</a>
-        <a href="/#achievements" data-section="achievements">Achievements</a>
-        <a href="/#certifications" data-section="certifications">Certifications</a>
-        <a href="/#learning" data-section="learning">Learning</a>
-        <a href="/#contact" data-section="contact">Contact</a>
+        {% if 'about' not in hidden %}<a href="/#about" data-section="about">About</a>{% endif %}
+        {% if 'skills' not in hidden %}<a href="/#skills" data-section="skills">Skills</a>{% endif %}
+        {% if 'experience' not in hidden %}<a href="/#experience" data-section="experience">Experience</a>{% endif %}
+        {% if 'projects' not in hidden %}<a href="/#projects" data-section="projects" {% if key in
+          ['projects','project'] %}aria-current="page" {% endif %}>Projects</a>{% endif %}
+        {% if 'achievements' not in hidden %}<a href="/#achievements" data-section="achievements">Achievements</a>{%
+        endif %}
+        {% if 'certifications' not in hidden %}<a href="/#certifications"
+          data-section="certifications">Certifications</a>{% endif %}
+        {% if 'learning' not in hidden %}<a href="/#learning" data-section="learning">Learning</a>{% endif %}
+        {% for sec in profile.custom_sections %}
+        <a href="/#{{sec.id}}" data-section="{{sec.id}}">{{sec.nav_label or sec.heading}}</a>
+        {% endfor %}
+        {% if 'contact' not in hidden %}<a href="/#contact" data-section="contact">Contact</a>{% endif %}
       </nav>
       {% if downloadable %}
       <a class="btn outline resume" href="/resume/download" download>{{icon('file')}} Resume</a>

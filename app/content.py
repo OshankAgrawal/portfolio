@@ -40,6 +40,8 @@ about_data: dict[str, Any] = {}
 contact_data: dict[str, Any] = {}
 footer_data: dict[str, Any] = {}
 currently_exploring: str = ""
+hidden_sections: list[str] = []
+custom_sections: list[dict[str, Any]] = []
 coding_profiles: list[tuple[str, str, str]] = []
 learning_resources: list[tuple[str, str, str, str]] = []
 image_test: dict[str, Any] = {}
@@ -52,6 +54,7 @@ descriptions: dict[str, str] = {}
 def reload_content() -> None:
     global raw, github, linkedin, email, twitter
     global profile_data, about_data, contact_data, footer_data, currently_exploring
+    global hidden_sections, custom_sections
     global coding_profiles, learning_resources, image_test, projects
     global sections, titles, descriptions
 
@@ -67,6 +70,8 @@ def reload_content() -> None:
     contact_data = raw.get("contact", {})
     footer_data = raw.get("footer", {})
     currently_exploring = raw.get("currently_exploring", "")
+    hidden_sections = list(raw.get("hidden_sections", []))
+    custom_sections = list(raw.get("custom_sections", []))
     image_test = raw.get("image_evaluation", {})
 
     coding_profiles = [
